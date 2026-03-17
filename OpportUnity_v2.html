@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpportUnity v2 — AI Career Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN SYSTEM — DARK MODE + LIGHT MODE
+   Aesthetic: Premium dark SaaS (Vercel/Linear inspired)
+   ═══════════════════════════════════════════════════════ */
+:root {
+  --bg0:#09090b; --bg1:#111113; --bg2:#18181b; --bg3:#1e1e21;
+  --surface:#1c1c1f; --surface2:#242428; --surface3:#2a2a2e;
+  --border:#2e2e33; --border2:#3a3a40; --border3:#4a4a52;
+  --accent:#6366f1; --accent2:#818cf8; --accent3:#a5b4fc;
+  --green:#22c55e; --green2:#4ade80; --green-bg:rgba(34,197,94,.1);
+  --amber:#f59e0b; --amber2:#fbbf24; --amber-bg:rgba(245,158,11,.1);
+  --red:#ef4444; --red2:#f87171; --red-bg:rgba(239,68,68,.1);
+  --cyan:#06b6d4; --cyan2:#22d3ee; --cyan-bg:rgba(6,182,212,.08);
+  --purple:#a855f7; --purple2:#c084fc; --purple-bg:rgba(168,85,247,.1);
+  --text0:#fafafa; --text1:#e4e4e7; --text2:#a1a1aa; --text3:#71717a; --text4:#52525b;
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:18px; --r-2xl:24px; --r-pill:999px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.4);
+  --shadow-md:0 4px 16px rgba(0,0,0,.5);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.6);
+  --shadow-glow:0 0 0 1px var(--accent),0 0 30px rgba(99,102,241,.2);
+  --font:'Outfit',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --ease:200ms cubic-bezier(.4,0,.2,1); --ease-spring:400ms cubic-bezier(.34,1.56,.64,1);
+}
+[data-theme="light"] {
+  --bg0:#f8fafc; --bg1:#f1f5f9; --bg2:#e8edf5; --bg3:#e2e8f0;
+  --surface:#ffffff; --surface2:#f8fafc; --surface3:#f1f5f9;
+  --border:#e2e8f0; --border2:#cbd5e1; --border3:#94a3b8;
+  --text0:#0f172a; --text1:#1e293b; --text2:#475569; --text3:#94a3b8; --text4:#cbd5e1;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08); --shadow-md:0 4px 16px rgba(0,0,0,.1); --shadow-lg:0 8px 32px rgba(0,0,0,.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px;scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--text1);font-family:var(--font);overflow-x:hidden;min-height:100vh;transition:background .3s,color .3s}
+button,input,select,textarea{font-family:inherit}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+
+/* ── AUTH PAGES ─────────────────────────────── */
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg0);position:relative;overflow:hidden}
+.auth-bg-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:0.3;pointer-events:none}
+.auth-bg-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.15) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-2xl);padding:40px;width:100%;max-width:440px;position:relative;z-index:1;box-shadow:var(--shadow-lg)}
+.auth-logo{display:flex;align-items:center;gap:10px;margin-bottom:32px;justify-content:center}
+.auth-logo-mark{width:40px;height:40px;background:linear-gradient(135deg,var(--accent),var(--cyan));border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:white;font-family:var(--font)}
+.auth-logo-text{font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--text0),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.auth-title{font-size:24px;font-weight:800;text-align:center;margin-bottom:6px;color:var(--text0)}
+.auth-sub{font-size:14px;color:var(--text3);text-align:center;margin-bottom:28px}
+.auth-form{display:flex;flex-direction:column;gap:14px}
+.inp-grp{display:flex;flex-direction:column;gap:5px}
+.inp-lbl{font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.03em;text-transform:uppercase}
+.inp{background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r-md);padding:10px 13px;font-size:14px;color:var(--text0);outline:none;transition:all var(--ease);width:100%}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.15);background:var(--bg1)}
+.inp::placeholder{color:var(--text4)}
+.inp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.auth-divider{display:flex;align-items:center;gap:10px;margin:6px 0}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.auth-divider span{font-size:11px;color:var(--text3);font-weight:500}
+.auth-switch{text-align:center;font-size:13px;color:var(--text3);margin-top:16px}
+.auth-switch a{color:var(--accent2);cursor:pointer;font-weight:600;transition:color var(--ease)}
+.auth-switch a:hover{color:var(--accent3)}
+.auth-err{background:var(--red-bg);border:1px solid rgba(239,68,68,.3);border-radius:var(--r-md);padding:10px 12px;font-size:13px;color:var(--red2);display:flex;align-items:center;gap:7px}
+
+/* ── BUTTONS ─────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--r-pill);border:none;cursor:pointer;font-family:var(--font);font-size:13.5px;font-weight:700;transition:all var(--ease);white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#4f46e5);color:white;box-shadow:0 0 20px rgba(99,102,241,.25)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(99,102,241,.45)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:transparent;color:var(--text2);border:1.5px solid var(--border)}
+.btn-ghost:hover{background:var(--surface2);color:var(--text0);border-color:var(--border2)}
+.btn-danger{background:var(--red-bg);color:var(--red2);border:1px solid rgba(239,68,68,.25)}
+.btn-danger:hover{background:rgba(239,68,68,.18)}
+.btn-green{background:var(--green-bg);color:var(--green2);border:1px solid rgba(34,197,94,.25)}
+.btn-green:hover{background:rgba(34,197,94,.18)}
+.btn-cyan{background:var(--cyan-bg);color:var(--cyan2);border:1px solid rgba(6,182,212,.25)}
+.btn-cyan:hover{background:rgba(6,182,212,.18)}
+.btn-full{width:100%;justify-content:center}
+.btn-sm{padding:6px 13px;font-size:12px}
+.btn-xs{padding:4px 10px;font-size:11px;font-weight:700}
+.btn-icon{padding:8px;border-radius:var(--r-md);aspect-ratio:1}
+.btn-loading{opacity:.7;pointer-events:none}
+
+/* ── APP SHELL ────────────────────────────────── */
+.app-shell{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:240px;flex-shrink:0;background:var(--bg1);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;transition:background .3s}
+.sidebar-inner{display:flex;flex-direction:column;height:100%;padding:16px 10px}
+.main-area{flex:1;overflow-y:auto;background:var(--bg0);display:flex;flex-direction:column}
+.topbar{height:54px;background:var(--bg1);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:12px;flex-shrink:0;position:sticky;top:0;z-index:50;transition:background .3s}
+.page-body{flex:1;padding:24px;max-width:1400px;width:100%;margin:0 auto}
+
+/* ── SIDEBAR COMPONENTS ───────────────────────── */
+.sb-logo{display:flex;align-items:center;gap:9px;padding:6px 8px 18px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.sb-logo-mark{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),var(--cyan));border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:white;flex-shrink:0}
+.sb-logo-text{font-size:17px;font-weight:800;background:linear-gradient(135deg,var(--text0),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sb-logo-badge{font-size:9px;background:linear-gradient(135deg,var(--accent),var(--cyan));color:white;border-radius:3px;padding:1px 5px;font-weight:700;letter-spacing:.05em;margin-left:2px;-webkit-text-fill-color:white}
+.sb-section{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text4);padding:12px 10px 6px;margin-top:4px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:var(--r-md);cursor:pointer;color:var(--text2);font-size:13.5px;font-weight:500;margin-bottom:2px;transition:all var(--ease);position:relative}
+.sb-item:hover{background:var(--surface2);color:var(--text0)}
+.sb-item.active{background:rgba(99,102,241,.12);color:var(--accent2);font-weight:600}
+.sb-item.active::before{content:'';position:absolute;left:0;top:25%;bottom:25%;width:3px;background:var(--accent);border-radius:0 3px 3px 0}
+.sb-item-ico{width:18px;text-align:center;font-size:15px;flex-shrink:0}
+.sb-badge{margin-left:auto;background:var(--accent);color:white;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.sb-badge.green{background:var(--green)}
+.sb-badge.amber{background:var(--amber);color:var(--bg0)}
+.sb-spacer{flex:1}
+.sb-user{border-top:1px solid var(--border);padding:12px 8px 4px;margin-top:8px}
+.sb-user-card{display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--r-md);cursor:pointer;transition:background var(--ease)}
+.sb-user-card:hover{background:var(--surface2)}
+.sb-avatar{width:34px;height:34px;border-radius:var(--r-md);background:linear-gradient(135deg,var(--accent),var(--cyan));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:white;flex-shrink:0}
+.sb-avatar.lg{width:56px;height:56px;font-size:22px;border-radius:var(--r-xl)}
+.sb-user-info{flex:1;min-width:0}
+.sb-user-name{font-size:13px;font-weight:700;color:var(--text0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-user-role{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── TOPBAR ───────────────────────────────────── */
+.tb-search{flex:1;max-width:340px;position:relative}
+.tb-search-inp{width:100%;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r-pill);padding:7px 14px 7px 34px;font-size:13px;color:var(--text0);outline:none;transition:all var(--ease)}
+.tb-search-inp:focus{border-color:var(--accent);background:var(--bg1);box-shadow:0 0 0 3px rgba(99,102,241,.12)}
+.tb-search-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:13px;pointer-events:none}
+.tb-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tb-theme-btn{width:34px;height:34px;border-radius:var(--r-md);background:var(--surface2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:all var(--ease)}
+.tb-theme-btn:hover{background:var(--surface3);border-color:var(--border2)}
+.tb-notif-btn{position:relative;width:34px;height:34px;border-radius:var(--r-md);background:var(--surface2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:all var(--ease)}
+.tb-notif-btn:hover{background:var(--surface3)}
+.tb-notif-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red);border:1.5px solid var(--bg1)}
+.tb-page-title{font-size:16px;font-weight:700;color:var(--text0)}
+.tb-breadcrumb{font-size:12px;color:var(--text3)}
+
+/* ── CARDS ────────────────────────────────────── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:20px}
+.card-sm{padding:14px 16px}
+.card-hover{transition:all var(--ease);cursor:pointer}
+.card-hover:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.card-accent{border-left:3px solid var(--accent)}
+.card-green{border-left:3px solid var(--green)}
+.card-amber{border-left:3px solid var(--amber)}
+.card-red{border-left:3px solid var(--red)}
+
+/* ── STAT CARDS ───────────────────────────────── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:18px 20px;position:relative;overflow:hidden;transition:all var(--ease)}
+.stat-card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.stat-card-glow{position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;opacity:.15;pointer-events:none}
+.stat-ico{font-size:20px;margin-bottom:10px}
+.stat-num{font-size:28px;font-weight:800;line-height:1;letter-spacing:-1px;color:var(--text0)}
+.stat-lbl{font-size:11.5px;color:var(--text3);margin-top:4px;font-weight:500}
+.stat-delta{font-size:11px;font-weight:600;margin-top:6px;display:flex;align-items:center;gap:3px}
+.stat-delta.up{color:var(--green2)}
+.stat-delta.warn{color:var(--amber2)}
+
+/* ── PAGE HEADERS ─────────────────────────────── */
+.page-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.page-hdr-left{}
+.page-title{font-size:22px;font-weight:800;color:var(--text0);letter-spacing:-.4px;line-height:1.2}
+.page-sub{font-size:13.5px;color:var(--text3);margin-top:3px}
+.page-hdr-actions{display:flex;gap:9px;flex-shrink:0;align-items:center}
+
+/* ── OPPORTUNITY CARDS ────────────────────────── */
+.opp-grid{display:flex;flex-direction:column;gap:10px}
+.opp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:18px 20px;display:flex;gap:14px;cursor:pointer;transition:all var(--ease);position:relative;overflow:hidden}
+.opp-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.opp-card.top-match{border-color:rgba(99,102,241,.4)}
+.opp-card.top-match::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent),var(--cyan))}
+.opp-card-logo{width:48px;height:48px;border-radius:var(--r-md);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex-shrink:0;font-family:var(--font)}
+.opp-card-body{flex:1;min-width:0}
+.opp-card-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:3px}
+.opp-title{font-size:15px;font-weight:700;color:var(--text0);transition:color var(--ease)}
+.opp-card:hover .opp-title{color:var(--accent2)}
+.opp-company{font-size:12.5px;color:var(--text3);margin-bottom:7px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.opp-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.opp-meta-item{font-size:12px;color:var(--text3);display:flex;align-items:center;gap:3px}
+.opp-desc{font-size:12.5px;color:var(--text2);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
+.opp-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.opp-skills{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.skill-tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:var(--r-pill);border:1px solid var(--border);color:var(--text2);background:var(--bg2)}
+.skill-tag.match{border-color:rgba(99,102,241,.3);color:var(--accent2);background:rgba(99,102,241,.08)}
+.skill-tag.gap{border-color:rgba(239,68,68,.3);color:var(--red2);background:var(--red-bg)}
+.skill-tag.partial{border-color:rgba(245,158,11,.3);color:var(--amber2);background:var(--amber-bg)}
+
+/* ── MATCH SCORE ──────────────────────────────── */
+.match-ring-wrap{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;min-width:56px}
+.match-pct{font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1}
+.match-pct.high{color:var(--green2)}
+.match-pct.mid{color:var(--accent2)}
+.match-pct.low{color:var(--amber2)}
+.match-pct.vlow{color:var(--text3)}
+.match-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text4)}
+.apply-btn{padding:6px 14px;border-radius:var(--r-pill);font-size:12.5px;font-weight:700;cursor:pointer;transition:all var(--ease);font-family:var(--font);border:1.5px solid var(--accent);color:var(--accent2);background:transparent;flex-shrink:0}
+.apply-btn:hover,.apply-btn.filled{background:var(--accent);color:white;border-color:var(--accent)}
+.apply-btn.filled:hover{background:#4f46e5}
+
+/* ── TYPE & DEADLINE ──────────────────────────── */
+.type-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--r-pill);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.tp-intern{background:rgba(99,102,241,.12);color:var(--accent2);border:1px solid rgba(99,102,241,.2)}
+.tp-hack{background:var(--amber-bg);color:var(--amber2);border:1px solid rgba(245,158,11,.2)}
+.tp-research{background:var(--purple-bg);color:var(--purple2);border:1px solid rgba(168,85,247,.2)}
+.tp-comp{background:var(--red-bg);color:var(--red2);border:1px solid rgba(239,68,68,.2)}
+.tp-schol{background:var(--green-bg);color:var(--green2);border:1px solid rgba(34,197,94,.2)}
+.dl-badge{font-size:11px;font-weight:600;display:flex;align-items:center;gap:3px;white-space:nowrap}
+.dl-urgent{color:var(--red2)}.dl-soon{color:var(--amber2)}.dl-ok{color:var(--text3)}.dl-exp{color:var(--text4);text-decoration:line-through}
+
+/* ── AI EXPLANATION BOX ───────────────────────── */
+.ai-box{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.18);border-left:3px solid var(--accent);border-radius:0 var(--r-md) var(--r-md) 0;padding:10px 13px;margin:9px 0}
+.ai-box-lbl{font-size:10px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+.ai-box-txt{font-size:12.5px;color:var(--text2);line-height:1.6}
+
+/* ── FILTER BAR ───────────────────────────────── */
+.filter-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.f-chip{padding:5px 12px;border-radius:var(--r-pill);border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:12.5px;font-weight:600;cursor:pointer;transition:all var(--ease);display:flex;align-items:center;gap:4px}
+.f-chip:hover,.f-chip.active{border-color:var(--accent);color:var(--accent2);background:rgba(99,102,241,.1)}
+.f-chip .f-n{font-size:10.5px;background:rgba(99,102,241,.15);color:var(--accent2);border-radius:99px;padding:1px 6px;font-weight:700}
+.f-chip.active .f-n{background:var(--accent);color:white}
+.f-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.f-search-wrap{position:relative}
+.f-search{background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r-pill);padding:6px 13px 6px 31px;font-size:12.5px;color:var(--text0);outline:none;width:180px;transition:all var(--ease)}
+.f-search:focus{border-color:var(--accent);width:220px;background:var(--bg1)}
+.f-search-ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:12px;pointer-events:none}
+.sort-select{background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r-pill);padding:6px 12px;font-size:12.5px;color:var(--text2);outline:none;cursor:pointer;transition:all var(--ease)}
+.sort-select:focus{border-color:var(--accent)}
+
+/* ── SCORE BARS ───────────────────────────────── */
+.score-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.score-lbl{font-size:11px;color:var(--text2);width:110px;flex-shrink:0;font-weight:500}
+.score-track{flex:1;height:5px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.score-fill{height:100%;border-radius:3px;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.score-fill.high{background:linear-gradient(90deg,var(--green),var(--green2))}
+.score-fill.mid{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.score-fill.low{background:linear-gradient(90deg,var(--amber),var(--amber2))}
+.score-val{font-size:11px;font-weight:700;color:var(--text0);width:28px;text-align:right}
+
+/* ── DRAWER ───────────────────────────────────── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:flex;align-items:flex-start;justify-content:flex-end;backdrop-filter:blur(2px)}
+.drawer{width:580px;max-width:97vw;height:100vh;background:var(--bg1);overflow-y:auto;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;border-left:1px solid var(--border)}
+.drawer-topbar{position:sticky;top:0;background:var(--bg1);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.drawer-topbar-title{font-size:15px;font-weight:700;color:var(--text0)}
+.drawer-close{width:30px;height:30px;border-radius:50%;background:transparent;border:1px solid var(--border);color:var(--text2);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all var(--ease)}
+.drawer-close:hover{background:var(--surface2);color:var(--text0)}
+.drawer-body{padding:20px;flex:1}
+.drawer-sec{margin-bottom:20px}
+.drawer-sec-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text4);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.drawer-sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.info-cell{background:var(--bg2);border-radius:var(--r-md);padding:10px 12px;border:1px solid var(--border)}
+.info-cell-lbl{font-size:10px;font-weight:700;color:var(--text4);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.info-cell-val{font-size:13px;font-weight:600;color:var(--text0)}
+
+/* ── FORMS ────────────────────────────────────── */
+.form-sec{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;margin-bottom:14px}
+.form-sec-hdr{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.form-sec-title{font-size:14px;font-weight:700;color:var(--text0)}
+.form-sec-ico{font-size:16px}
+.form-sec-desc{font-size:12px;color:var(--text3);margin-top:2px}
+.form-sec-body{padding:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-full{grid-column:1/-1}
+.form-grp{display:flex;flex-direction:column;gap:5px}
+.form-lbl{font-size:11.5px;font-weight:700;color:var(--text2);letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.form-lbl .hint{font-size:10px;color:var(--accent2);font-weight:500;background:rgba(99,102,241,.1);padding:1px 6px;border-radius:99px}
+textarea.inp{resize:vertical;min-height:68px}
+select.inp{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath fill='%2371717a' d='M5 7L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:28px}
+
+/* ── TAGS INPUT ───────────────────────────────── */
+.tags-wrap{background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r-md);padding:6px 8px;display:flex;flex-wrap:wrap;gap:5px;min-height:42px;align-items:flex-start;cursor:text;transition:all var(--ease)}
+.tags-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.1)}
+.t-chip{display:inline-flex;align-items:center;gap:3px;background:rgba(99,102,241,.12);color:var(--accent2);border:1px solid rgba(99,102,241,.25);border-radius:var(--r-pill);padding:2px 9px;font-size:11.5px;font-weight:600}
+.t-chip-rm{background:none;border:none;color:var(--accent2);cursor:pointer;font-size:14px;line-height:1;padding:0;opacity:.7;transition:opacity var(--ease)}
+.t-chip-rm:hover{opacity:1}
+.t-inp{border:none;outline:none;background:transparent;font-size:12.5px;color:var(--text0);min-width:80px;flex:1;padding:3px 4px}
+
+/* ── SKILL LEVEL SELECTOR ─────────────────────── */
+.skill-entry{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-md);padding:8px 12px;margin-bottom:6px}
+.skill-name{flex:1;font-size:13px;font-weight:600;color:var(--text0)}
+.skill-level-btns{display:flex;gap:4px}
+.slvl-btn{padding:3px 9px;border-radius:var(--r-pill);font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:transparent;color:var(--text3);transition:all var(--ease)}
+.slvl-btn.active-beg{background:rgba(34,197,94,.1);color:var(--green2);border-color:rgba(34,197,94,.3)}
+.slvl-btn.active-int{background:var(--amber-bg);color:var(--amber2);border-color:rgba(245,158,11,.3)}
+.slvl-btn.active-adv{background:rgba(99,102,241,.12);color:var(--accent2);border-color:rgba(99,102,241,.3)}
+.skill-rm-btn{background:none;border:none;color:var(--text3);cursor:pointer;font-size:16px;line-height:1;transition:color var(--ease)}
+.skill-rm-btn:hover{color:var(--red2)}
+
+/* ── DOMAIN CHIPS ─────────────────────────────── */
+.domain-grid{display:flex;flex-wrap:wrap;gap:7px}
+.domain-chip{padding:7px 14px;border-radius:var(--r-pill);border:1.5px solid var(--border);background:var(--bg2);color:var(--text2);font-size:12.5px;font-weight:600;cursor:pointer;transition:all var(--ease)}
+.domain-chip:hover{border-color:var(--accent);color:var(--accent2);background:rgba(99,102,241,.08)}
+.domain-chip.on{border-color:var(--accent);color:var(--accent2);background:rgba(99,102,241,.1)}
+
+/* ── AI ACTIVE BANNER ─────────────────────────── */
+.ai-banner{background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(6,182,212,.06));border:1px solid rgba(99,102,241,.2);border-radius:var(--r-xl);padding:12px 16px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ai-pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse-anim 2s infinite;flex-shrink:0}
+@keyframes pulse-anim{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.ai-banner-txt{font-size:12.5px;color:var(--text2);flex:1}
+.ai-banner-txt strong{color:var(--accent2)}
+
+/* ── ANALYTICS ────────────────────────────────── */
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.an-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:18px 20px}
+.an-title{font-size:14px;font-weight:700;color:var(--text0);margin-bottom:3px}
+.an-sub{font-size:12px;color:var(--text3);margin-bottom:14px}
+.h-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.h-bar-lbl{font-size:11.5px;color:var(--text2);width:100px;flex-shrink:0;text-align:right}
+.h-bar-track{flex:1;height:22px;background:var(--bg2);border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--border)}
+.h-bar-fill{height:100%;border-radius:var(--r-sm);display:flex;align-items:center;padding-left:8px;color:white;font-size:11px;font-weight:700;min-width:24px;transition:width .9s ease}
+.ring-wrap{position:relative;width:80px;height:80px;margin:0 auto 10px}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-pct{font-size:18px;font-weight:800;color:var(--accent2);line-height:1}
+.ring-txt{font-size:9px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.strength-row{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}
+.strength-lbl-row{display:flex;justify-content:space-between;font-size:11.5px}
+.strength-lbl{color:var(--text2);font-weight:500}
+.strength-val{font-weight:700;color:var(--text0)}
+.strength-track{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.strength-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:3px;transition:width .8s ease}
+
+/* ── CAREER PATH ──────────────────────────────── */
+.career-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.career-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-xl);padding:18px;cursor:pointer;transition:all var(--ease);position:relative;overflow:hidden}
+.career-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.career-card.best{border-color:var(--accent);box-shadow:0 0 0 1px rgba(99,102,241,.2),0 4px 20px rgba(99,102,241,.12)}
+.career-card-ico{font-size:32px;margin-bottom:10px}
+.career-card-title{font-size:15px;font-weight:800;color:var(--text0);margin-bottom:4px}
+.career-card-sub{font-size:12px;color:var(--text3);line-height:1.5;margin-bottom:12px}
+.career-fit-bar{height:6px;background:var(--bg2);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.career-fit-fill{height:100%;border-radius:3px;transition:width 1s ease}
+.career-fit-pct{font-size:11px;font-weight:700;color:var(--text2)}
+.career-best-badge{position:absolute;top:10px;right:10px;background:var(--accent);color:white;font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase}
+
+/* ── ROADMAP ──────────────────────────────────── */
+.roadmap-steps{display:flex;flex-direction:column;gap:0}
+.roadmap-step{display:flex;gap:14px;padding-bottom:20px;position:relative}
+.roadmap-step:last-child{padding-bottom:0}
+.roadmap-step-line{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.roadmap-dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;border:2px solid var(--border);background:var(--bg2);color:var(--text2);z-index:1}
+.roadmap-dot.done{background:var(--green);border-color:var(--green);color:white}
+.roadmap-dot.active{background:var(--accent);border-color:var(--accent);color:white;box-shadow:0 0 12px rgba(99,102,241,.4)}
+.roadmap-connector{flex:1;width:2px;background:var(--border);margin:2px 0}
+.roadmap-content{flex:1;padding-top:3px}
+.roadmap-title{font-size:13.5px;font-weight:700;color:var(--text0);margin-bottom:3px}
+.roadmap-skills{display:flex;flex-wrap:wrap;gap:4px}
+.roadmap-skill{font-size:11px;padding:2px 8px;border-radius:var(--r-pill);background:var(--bg2);color:var(--text2);border:1px solid var(--border)}
+.roadmap-skill.need{background:rgba(99,102,241,.08);color:var(--accent2);border-color:rgba(99,102,241,.2)}
+.roadmap-skill.have{background:var(--green-bg);color:var(--green2);border-color:rgba(34,197,94,.2)}
+
+/* ── TEAMMATE MATCHING ────────────────────────── */
+.team-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:18px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start}
+.team-av{width:44px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:white;flex-shrink:0}
+.team-compat{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;min-width:50px}
+.team-compat-score{font-size:18px;font-weight:800;color:var(--accent2)}
+.team-compat-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text4)}
+.team-why{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.15);border-radius:var(--r-md);padding:9px 12px;font-size:12px;color:var(--text2);line-height:1.6;margin-top:8px}
+
+/* ── BOOKMARKS / TRACKER ──────────────────────── */
+.tracker-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden}
+.tracker-row{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);transition:background var(--ease)}
+.tracker-row:last-child{border-bottom:none}
+.tracker-row:hover{background:var(--surface2)}
+.tracker-status{padding:3px 10px;border-radius:var(--r-pill);font-size:11px;font-weight:700;white-space:nowrap}
+.ts-saved{background:rgba(99,102,241,.1);color:var(--accent2);border:1px solid rgba(99,102,241,.2)}
+.ts-applied{background:var(--amber-bg);color:var(--amber2);border:1px solid rgba(245,158,11,.2)}
+.ts-interview{background:var(--green-bg);color:var(--green2);border:1px solid rgba(34,197,94,.2)}
+.ts-rejected{background:var(--red-bg);color:var(--red2);border:1px solid rgba(239,68,68,.2)}
+
+/* ── CHATBOT ──────────────────────────────────── */
+.chat-container{display:flex;flex-direction:column;height:calc(100vh - 140px);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden}
+.chat-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--bg2)}
+.chat-bot-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.chat-messages{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.chat-msg{display:flex;gap:9px;align-items:flex-end}
+.chat-msg.user{flex-direction:row-reverse}
+.chat-bubble{max-width:75%;padding:10px 14px;border-radius:var(--r-lg);font-size:13.5px;line-height:1.6}
+.chat-bubble.bot{background:var(--surface2);color:var(--text0);border:1px solid var(--border);border-bottom-left-radius:4px}
+.chat-bubble.user{background:linear-gradient(135deg,var(--accent),#4f46e5);color:white;border-bottom-right-radius:4px}
+.chat-bubble.typing{display:flex;align-items:center;gap:5px;padding:14px 16px}
+.chat-bubble.typing span{width:7px;height:7px;border-radius:50%;background:var(--text3);animation:typing-dot 1.2s infinite}
+.chat-bubble.typing span:nth-child(2){animation-delay:.2s}
+.chat-bubble.typing span:nth-child(3){animation-delay:.4s}
+@keyframes typing-dot{0%,80%,100%{transform:scale(.8);opacity:.5}40%{transform:scale(1.1);opacity:1}}
+.chat-msg-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0}
+.chat-input-row{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;background:var(--bg2)}
+.chat-inp{flex:1;background:var(--bg1);border:1.5px solid var(--border);border-radius:var(--r-pill);padding:9px 14px;font-size:13.5px;color:var(--text0);outline:none;transition:all var(--ease)}
+.chat-inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.1)}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.chat-sugg{font-size:12px;padding:5px 12px;border-radius:var(--r-pill);border:1px solid var(--border);color:var(--text2);cursor:pointer;transition:all var(--ease);background:var(--surface2)}
+.chat-sugg:hover{border-color:var(--accent);color:var(--accent2);background:rgba(99,102,241,.08)}
+
+/* ── WELCOME / LANDING ─────────────────────────── */
+.welcome-page{min-height:100vh;background:var(--bg0);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.welcome-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center;position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);border-radius:var(--r-pill);padding:5px 16px;font-size:12px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:22px}
+.hero-title{font-size:clamp(38px,6vw,68px);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--text0);margin-bottom:18px;max-width:780px}
+.hero-title .grad{background:linear-gradient(135deg,var(--accent2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:17px;color:var(--text2);line-height:1.7;margin-bottom:36px;max-width:560px}
+.hero-features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px;max-width:680px;width:100%}
+.hero-feat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:18px;text-align:left}
+.hero-feat-ico{font-size:24px;margin-bottom:9px}
+.hero-feat-title{font-size:13.5px;font-weight:700;color:var(--text0);margin-bottom:4px}
+.hero-feat-desc{font-size:12px;color:var(--text3);line-height:1.5}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero-social-proof{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:12px;color:var(--text3)}
+.hero-avatars{display:flex}
+.hero-av{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg0);background:linear-gradient(135deg,var(--accent),var(--cyan));margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white}
+.hero-av:first-child{margin-left:0}
+.welcome-nav{height:60px;display:flex;align-items:center;padding:0 40px;border-bottom:1px solid var(--border);position:relative;z-index:2;background:var(--bg1)}
+.bg-decoration{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(99,102,241,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.05) 1px,transparent 1px);background-size:44px 44px}
+.bg-orb{position:absolute;border-radius:50%;filter:blur(80px)}
+
+/* ── TOAST ────────────────────────────────────── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);color:var(--text0);border-radius:var(--r-lg);padding:12px 20px;font-size:13.5px;font-weight:500;z-index:999;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:9px;animation:toast-in .3s ease;white-space:nowrap;max-width:90vw}
+.toast.success{border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.05)}
+.toast.error{border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.05)}
+.toast.info{border-color:rgba(99,102,241,.3);background:rgba(99,102,241,.05)}
+@keyframes toast-in{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* ── EMPTY STATE ──────────────────────────────── */
+.empty{padding:52px 20px;text-align:center}
+.empty-ico{font-size:48px;margin-bottom:12px;opacity:.7}
+.empty-title{font-size:18px;font-weight:700;color:var(--text0);margin-bottom:6px}
+.empty-desc{font-size:13.5px;color:var(--text3)}
+
+/* ── ADMIN TABLE ──────────────────────────────── */
+.admin-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden}
+.admin-table-row{display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--border);transition:background var(--ease)}
+.admin-table-row:last-child{border-bottom:none}
+.admin-table-row:hover{background:var(--surface2)}
+.admin-table-hdr{background:var(--bg2);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
+
+/* ── TOP LOADER ───────────────────────────────── */
+.top-loader{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--cyan),var(--accent));z-index:9999;border-radius:0 2px 2px 0;animation:loader-anim 1.2s ease infinite alternate;background-size:200% 100%}
+@keyframes loader-anim{from{width:30%;opacity:1}to{width:85%;opacity:.7}}
+
+/* ── ANIMATIONS ───────────────────────────────── */
+.fade-in{animation:fadeIn .25s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.stagger>*{animation:fadeIn .3s ease both}
+.stagger>*:nth-child(1){animation-delay:.03s}.stagger>*:nth-child(2){animation-delay:.06s}
+.stagger>*:nth-child(3){animation-delay:.09s}.stagger>*:nth-child(4){animation-delay:.12s}
+.stagger>*:nth-child(5){animation-delay:.15s}.stagger>*:nth-child(6){animation-delay:.18s}
+.stagger>*:nth-child(7){animation-delay:.21s}.stagger>*:nth-child(8){animation-delay:.24s}
+.stagger>*:nth-child(n+9){animation-delay:.27s}
+.slide-up{animation:slideUp .3s ease both}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── RESPONSIVE ───────────────────────────────── */
+@media(max-width:1024px){.analytics-grid{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .sidebar{display:none}
+  .page-body{padding:14px}
+  .hero-features{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .career-cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .hero-title{font-size:34px}
+  .career-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback, useMemo, createContext, useContext } = React;
+
+// ════════════════════════════════════════════════════════════
+// MODULE 1 — DATA
+// ════════════════════════════════════════════════════════════
+const OPPS = [
+  {id:"o1",title:"ML Research Intern",company:"Google DeepMind",type:"Internship",domain:"AI/ML",required_skills:["Python","Machine Learning","TensorFlow","Research Writing","Data Analysis"],description:"Work with DeepMind's research team on cutting-edge AI projects. Contribute to published research and real-world ML pipelines.",deadline:"2025-04-15",stipend:"$3,500/mo",location:"Remote",logo:"G",logoColor:"#4285F4",logoBg:"rgba(66,133,244,.15)",remote:true},
+  {id:"o2",title:"Azure AI Hackathon 2025",company:"Microsoft",type:"Hackathon",domain:"AI/ML",required_skills:["Python","Cloud Computing","API Development","Deep Learning","Azure"],description:"48-hour hackathon building AI solutions using Azure cognitive services. $50K in prizes for the most innovative teams.",deadline:"2025-05-10",prize:"$50,000",location:"Hybrid",logo:"M",logoColor:"#00a4ef",logoBg:"rgba(0,164,239,.15)"},
+  {id:"o3",title:"Computer Vision REU",company:"NSF / MIT",type:"Research",domain:"Computer Vision",required_skills:["Python","OpenCV","Image Processing","Neural Networks","MATLAB"],description:"10-week summer research program in computer vision and medical image analysis at top US universities. Full stipend + housing.",deadline:"2025-03-01",stipend:"$5,200 + housing",location:"Boston, MA",logo:"N",logoColor:"#7c3aed",logoBg:"rgba(124,58,237,.15)"},
+  {id:"o4",title:"Data Infrastructure Intern",company:"Meta",type:"Internship",domain:"Data Science",required_skills:["Python","SQL","Apache Spark","Data Engineering","Distributed Systems"],description:"Build and optimize Meta's data infrastructure powering billions of daily active users at unprecedented scale.",deadline:"2025-04-30",stipend:"$8,500/mo",location:"Menlo Park, CA",logo:"f",logoColor:"#1877f2",logoBg:"rgba(24,119,242,.15)"},
+  {id:"o5",title:"Healthcare AI Competition",company:"Kaggle",type:"Competition",domain:"Data Science",required_skills:["Python","Machine Learning","Data Science","Statistics","Feature Engineering"],description:"Predict patient readmission using anonymized hospital records. Top teams win cash and recognition.",deadline:"2025-06-15",prize:"$25,000",location:"Remote",logo:"K",logoColor:"#20beff",logoBg:"rgba(32,190,255,.15)",remote:true},
+  {id:"o6",title:"Cloud Engineering Internship",company:"Amazon Web Services",type:"Internship",domain:"Cloud/DevOps",required_skills:["AWS","Docker","Kubernetes","CI/CD","Linux","Terraform"],description:"Join AWS to build cloud-native tools and automate deployment pipelines at global scale.",deadline:"2025-05-20",stipend:"$7,800/mo",location:"Seattle, WA",logo:"A",logoColor:"#ff9900",logoBg:"rgba(255,153,0,.15)"},
+  {id:"o7",title:"Cybersecurity Championship",company:"IEEE",type:"Competition",domain:"Cybersecurity",required_skills:["Network Security","Ethical Hacking","CTF","Cryptography","Reverse Engineering"],description:"Annual IEEE competition testing penetration testing, reverse engineering, and digital forensics skills.",deadline:"2025-07-01",prize:"$15,000",location:"Hybrid",logo:"IE",logoColor:"#006699",logoBg:"rgba(0,102,153,.15)"},
+  {id:"o8",title:"Millennium Scholars Program",company:"Gates Foundation",type:"Scholarship",domain:"General STEM",required_skills:["Academic Excellence","Leadership","Community Service","Research"],description:"Full-ride scholarship for outstanding minority students in STEM covering tuition, housing through grad school.",deadline:"2025-01-15",prize:"Full tuition + living",location:"N/A",logo:"G",logoColor:"#00a651",logoBg:"rgba(0,166,81,.15)"},
+  {id:"o9",title:"AI Safety Fellowship",company:"OpenAI",type:"Research",domain:"AI/ML",required_skills:["Python","Deep Learning","NLP","Transformers","Research Writing","Safety ML"],description:"6-month fellowship contributing to frontier AI safety and alignment research alongside world-class researchers.",deadline:"2025-03-31",stipend:"$11,000/mo",location:"San Francisco, CA",logo:"O",logoColor:"#10a37f",logoBg:"rgba(16,163,127,.15)"},
+  {id:"o10",title:"Web3 Global Hackathon",company:"Major League Hacking",type:"Hackathon",domain:"Web Development",required_skills:["JavaScript","React","Solidity","Node.js","Web3.js"],description:"MLH 36-hour hackathon building decentralized apps. Beginner-friendly with expert mentors on-site.",deadline:"2025-04-05",prize:"$10,000",location:"Hybrid",logo:"ML",logoColor:"#c62424",logoBg:"rgba(198,36,36,.15)"},
+  {id:"o11",title:"E-Commerce AI Challenge",company:"Flipkart",type:"Competition",domain:"AI/ML",required_skills:["Python","Machine Learning","Recommendation Systems","Data Science","NLP"],description:"India's largest student tech challenge. Build intelligent systems for e-commerce use cases.",deadline:"2025-08-15",prize:"₹5,00,000",location:"Bengaluru",logo:"Fk",logoColor:"#2874f0",logoBg:"rgba(40,116,240,.15)"},
+  {id:"o12",title:"NLP Research Volunteer",company:"Stanford AI Lab",type:"Research",domain:"AI/ML",required_skills:["Python","NLP","Linguistics","Machine Learning","PyTorch","BERT"],description:"Collaborate with Stanford NLP lab on cutting-edge language models and semantic understanding systems.",deadline:"2025-05-15",stipend:"Academic credit",location:"Remote",logo:"S",logoColor:"#8c1515",logoBg:"rgba(140,21,21,.15)",remote:true},
+  {id:"o13",title:"Deep Learning Scholarship",company:"NVIDIA",type:"Scholarship",domain:"AI/ML",required_skills:["Python","CUDA","Deep Learning","Computer Vision","GPU Programming"],description:"Full scholarship to NVIDIA DLI courses plus A100 GPU compute credits for personal research projects.",deadline:"2025-03-15",prize:"$2,500 + GPU credits",location:"Remote",logo:"Nv",logoColor:"#76b900",logoBg:"rgba(118,185,0,.15)",remote:true},
+  {id:"o14",title:"Coding Olympiad",company:"IIT Bombay",type:"Competition",domain:"General STEM",required_skills:["Data Structures","Algorithms","C++","Problem Solving","Dynamic Programming"],description:"National competitive programming contest for engineering students with speed coding and system design rounds.",deadline:"2025-07-20",prize:"₹1,00,000",location:"Mumbai",logo:"IIT",logoColor:"#003f88",logoBg:"rgba(0,63,136,.15)"},
+  {id:"o15",title:"Data Science Sprint",company:"HackerEarth",type:"Hackathon",domain:"Data Science",required_skills:["Python","Data Analysis","Machine Learning","Data Visualization","EDA"],description:"48-hour challenge to analyze real datasets and derive actionable business insights. Open worldwide.",deadline:"2025-04-22",prize:"$5,000",location:"Remote",logo:"HE",logoColor:"#323754",logoBg:"rgba(50,55,84,.15)",remote:true},
+  {id:"o16",title:"Full Stack SWE Intern",company:"Shopify",type:"Internship",domain:"Web Development",required_skills:["Ruby on Rails","React","GraphQL","JavaScript","TypeScript","PostgreSQL"],description:"Build features used by millions of merchants worldwide. Full product ownership from day one.",deadline:"2025-05-31",stipend:"$6,200/mo",location:"Remote",logo:"S",logoColor:"#96bf48",logoBg:"rgba(150,191,72,.15)",remote:true},
+  {id:"o17",title:"Space Systems Research",company:"NASA",type:"Research",domain:"Robotics/Systems",required_skills:["C++","Python","Systems Engineering","Robotics","MATLAB","Control Theory"],description:"Work with NASA scientists on deep-space mission data analysis and autonomous systems design.",deadline:"2025-02-28",stipend:"$4,800",location:"Houston, TX",logo:"N",logoColor:"#fc3d21",logoBg:"rgba(252,61,33,.15)"},
+  {id:"o18",title:"Women in Tech Scholarship",company:"Palantir",type:"Scholarship",domain:"General STEM",required_skills:["Computer Science","Problem Solving","Leadership","Communication"],description:"Scholarship + mentorship for women in software engineering with networking events and interview prep.",deadline:"2025-04-20",prize:"$7,500",location:"N/A",logo:"P",logoColor:"#7c7c7c",logoBg:"rgba(124,124,124,.15)"},
+  {id:"o19",title:"Payments Infrastructure Intern",company:"Stripe",type:"Internship",domain:"Web Development",required_skills:["Python","Go","Distributed Systems","APIs","Java","Database Design"],description:"Build infrastructure powering global internet payments. Tackle hard distributed systems at massive scale.",deadline:"2025-06-01",stipend:"$9,500/mo",location:"San Francisco, CA",logo:"S",logoColor:"#635bff",logoBg:"rgba(99,91,255,.15)"},
+  {id:"o20",title:"DARPA Robotics Challenge",company:"DARPA",type:"Competition",domain:"Robotics/Systems",required_skills:["ROS","C++","Python","Robotics","Sensor Fusion","Control Systems"],description:"Design autonomous robots to complete complex disaster-response tasks. Top universities compete for recognition.",deadline:"2025-08-01",prize:"$30,000",location:"On-site",logo:"D",logoColor:"#003087",logoBg:"rgba(0,48,135,.15)"},
+];
+
+// ════════════════════════════════════════════════════════════
+// MODULE 2 — AI ENGINE (ENHANCED)
+// ════════════════════════════════════════════════════════════
+const SKILL_CLUSTERS = {
+  "python":["python","pandas","numpy","flask","django","jupyter","scipy","fastapi"],
+  "machine learning":["machine learning","ml","scikit-learn","xgboost","lightgbm","random forest","gradient boosting"],
+  "deep learning":["deep learning","neural networks","tensorflow","pytorch","keras","cnn","rnn","lstm","transformer","bert","gpt"],
+  "computer vision":["computer vision","image classification","image processing","opencv","object detection","cnn","yolo","segmentation","resnet","vgg"],
+  "nlp":["nlp","natural language processing","text classification","sentiment analysis","bert","transformers","language model","ner","text mining"],
+  "data science":["data science","data analysis","statistics","visualization","matplotlib","seaborn","plotly","eda","feature engineering"],
+  "javascript":["javascript","js","typescript","node.js","react","vue","angular","express","next.js","nuxt"],
+  "react":["react","reactjs","redux","next.js","hooks","jsx","react native"],
+  "sql":["sql","mysql","postgresql","database","sqlite","nosql","mongodb","redis","cassandra"],
+  "cloud":["cloud computing","aws","azure","gcp","google cloud","serverless","lambda","s3","ec2","terraform"],
+  "devops":["docker","kubernetes","containerization","devops","ci/cd","jenkins","github actions","ansible","helm"],
+  "cpp":["c++","cpp","c","systems programming","competitive programming","algorithms","data structures"],
+  "robotics":["robotics","ros","control systems","autonomous systems","sensor fusion","slam","gazebo"],
+  "security":["cybersecurity","network security","ethical hacking","ctf","cryptography","penetration testing","reverse engineering","malware analysis"],
+  "go":["go","golang","grpc","microservices"],
+};
+const DOMAIN_SIM = {
+  "AI/ML":["AI/ML","Computer Vision","Data Science","Robotics/Systems"],
+  "Computer Vision":["Computer Vision","AI/ML","Data Science"],
+  "Data Science":["Data Science","AI/ML","Computer Vision"],
+  "Web Development":["Web Development","Cloud/DevOps"],
+  "Cloud/DevOps":["Cloud/DevOps","Web Development"],
+  "General STEM":["General STEM","AI/ML","Data Science","Web Development","Cybersecurity","Robotics/Systems"],
+  "Robotics/Systems":["Robotics/Systems","AI/ML"],
+  "Cybersecurity":["Cybersecurity"],
+};
+
+// Career path definitions with required skills and descriptions
+const CAREER_PATHS = [
+  {id:"ai",title:"AI / ML Engineer",icon:"🧠",color:"var(--accent)",desc:"Build intelligent systems, train models, deploy ML at scale.",
+   core:["Python","Machine Learning","Deep Learning","TensorFlow","PyTorch"],
+   advanced:["MLOps","CUDA","Transformers","Distributed Training","Feature Engineering"],
+   roles:["ML Engineer","AI Researcher","Deep Learning Engineer","NLP Engineer"]},
+  {id:"ds",title:"Data Scientist",icon:"📊",color:"var(--cyan)",desc:"Extract insights from data, build predictive models, tell stories with data.",
+   core:["Python","Statistics","SQL","Data Analysis","Machine Learning"],
+   advanced:["A/B Testing","Causal Inference","Big Data","Tableau","Spark"],
+   roles:["Data Scientist","Research Scientist","Quantitative Analyst","BI Engineer"]},
+  {id:"web",title:"Full Stack Developer",icon:"💻",color:"var(--green)",desc:"Build end-to-end web applications from UI to backend systems.",
+   core:["JavaScript","React","Node.js","SQL","REST APIs"],
+   advanced:["TypeScript","GraphQL","Docker","Redis","System Design"],
+   roles:["Frontend Engineer","Backend Engineer","Full Stack Dev","SWE"]},
+  {id:"cv",title:"Computer Vision Engineer",icon:"👁️",color:"var(--purple)",desc:"Build systems that understand and interpret visual data.",
+   core:["Python","Computer Vision","OpenCV","Deep Learning","CNNs"],
+   advanced:["YOLO","3D Vision","GANs","Medical Imaging","Edge Deployment"],
+   roles:["CV Engineer","Perception Engineer","Robotics Vision","AR/VR Engineer"]},
+  {id:"cloud",title:"Cloud / DevOps Engineer",icon:"☁️",color:"var(--amber)",desc:"Design scalable infrastructure and automate deployment pipelines.",
+   core:["AWS","Docker","Kubernetes","Linux","CI/CD"],
+   advanced:["Terraform","Service Mesh","Observability","Security","Cost Optimization"],
+   roles:["DevOps Engineer","SRE","Cloud Architect","Platform Engineer"]},
+  {id:"sec",title:"Security Engineer",icon:"🔒",color:"var(--red)",desc:"Protect systems, find vulnerabilities, build secure architectures.",
+   core:["Cybersecurity","Network Security","Python","Linux","Cryptography"],
+   advanced:["Malware Analysis","Reverse Engineering","Cloud Security","Zero Trust","SIEM"],
+   roles:["Security Analyst","Penetration Tester","Security Engineer","SOC Analyst"]},
+];
+
+const nn = s => (s||"").toLowerCase().trim();
+
+function semSkill(stuSkills, reqSkills) {
+  if(!reqSkills?.length) return [0,[]];
+  const stu = stuSkills.map(s => ({raw:s, norm:nn(s.name||s), level:(s.level||"beginner")}));
+  let scores=[], pairs=[];
+  for(const req of reqSkills) {
+    const rn = nn(req); let best=0, bestStu=null;
+    for(const s of stu) {
+      const sn = s.norm;
+      let base = 0;
+      if(rn===sn) base=1;
+      else if(rn.includes(sn)||sn.includes(rn)) base=0.85;
+      if(base>0) { const lvlBonus={advanced:.05,intermediate:.02,beginner:0}[s.level]||0; best=Math.max(best,base+lvlBonus); bestStu=s; }
+    }
+    if(best<0.9){
+      for(const[,cm]of Object.entries(SKILL_CLUSTERS)){
+        if(cm.some(m=>rn.includes(m)||m.includes(rn))){
+          for(const s of stu){if(cm.some(m=>s.norm.includes(m)||m.includes(s.norm))){if(.75>best){best=.75;bestStu=s;}}}}}}
+    scores.push(best);
+    if(bestStu&&best>.5) pairs.push([bestStu.raw.name||bestStu.raw, rn, best]);
+  }
+  const avg=scores.reduce((a,b)=>a+b,0)/scores.length;
+  const cov=scores.filter(s=>s>.5).length/scores.length;
+  return [+(avg*.6+cov*.4).toFixed(3), pairs];
+}
+
+function domSc(doms,oppDom){
+  if(!doms?.length)return .3;
+  const sim=DOMAIN_SIM[oppDom]||[oppDom];
+  for(const d of doms){if(nn(d)===nn(oppDom))return 1;if(sim.some(s=>nn(d)===nn(s)))return .8;}
+  return .2;
+}
+
+function projSc(projs, req) {
+  if(!projs?.length) return [0,[]];
+  const txt = projs.map(p=>p.description||p).join(" ").toLowerCase();
+  let sc=0, m=[];
+  for(const r of req){
+    const rn=nn(r);
+    if(txt.includes(rn)){sc+=1;m.push(r);continue;}
+    for(const[,cm]of Object.entries(SKILL_CLUSTERS)){
+      if(cm.some(x=>rn.includes(x)||x.includes(rn))){
+        if(cm.some(x=>txt.includes(x))){sc+=.7;m.push(r);break;}}}
+  }
+  return [Math.min(sc/Math.max(req.length,1),1), m];
+}
+
+function intSc(ints,dom,desc){
+  if(!ints?.length)return .2;
+  const tx=(dom+" "+desc).toLowerCase();
+  let m=0;
+  for(const i of ints){if(nn(i).split(" ").some(w=>w.length>3&&tx.includes(w)))m++;}
+  return Math.max(Math.min(m/Math.max(ints.length,1),1),.1);
+}
+
+function daysUntil(ds){try{return Math.floor((new Date(ds)-new Date().setHours(0,0,0,0))/86400000);}catch{return 999;}}
+
+function findGaps(stuSkills, reqSkills) {
+  const stu = stuSkills.map(s=>nn(s.name||s));
+  return reqSkills.filter(r=>{
+    const rn=nn(r);
+    if(stu.some(s=>s===rn||s.includes(rn)||rn.includes(s)))return false;
+    for(const[,cm]of Object.entries(SKILL_CLUSTERS)){
+      if(cm.some(m=>rn.includes(m)||m.includes(rn))){
+        if(stu.some(s=>cm.some(m=>s.includes(m)||m.includes(s))))return false;}}
+    return true;
+  });
+}
+
+function buildExplanation(stu, opp, pairs, pm, total) {
+  const p=[];
+  if(pairs.length>=2){
+    const top=pairs.slice(0,3).map(x=>capitalize(x[0]));
+    p.push(`Your ${top.join(", ")} expertise directly matches what ${opp.company} is looking for.`);
+  } else if(pairs.length===1) {
+    p.push(`Your ${capitalize(pairs[0][0])} background is relevant to this opportunity.`);
+  }
+  if(pm.length) p.push(`Projects demonstrating ${pm.slice(0,2).join(" and ")} give you a practical edge.`);
+  const domMatch=(stu.preferred_domains||[]).some(d=>nn(d).includes(nn(opp.domain))||nn(opp.domain).includes(nn(d)));
+  if(domMatch) p.push(`${opp.domain} aligns with your stated career interests.`);
+  const pct=Math.round(total*100);
+  if(pct>=80) p.push("🌟 Highly recommended — excellent overall fit.");
+  else if(pct>=65) p.push("✅ Strong match with minor skill gaps to address.");
+  else if(pct>=45) p.push("📈 Moderate fit — great growth opportunity.");
+  else p.push("🎯 Stretch goal — building these skills would significantly boost your profile.");
+  return p.join(" ");
+}
+
+function capitalize(s){return (s||"").replace(/\b\w/g,c=>c.toUpperCase());}
+
+function runAIMatch(stu, opps) {
+  const skillArr = normalizeSkills(stu.skills||[]);
+  return opps.map(opp=>{
+    const [ss,pairs] = semSkill(skillArr, opp.required_skills||[]);
+    const ds = domSc(stu.preferred_domains||[], opp.domain||"");
+    const [ps,pm] = projSc(stu.projects||[], opp.required_skills||[]);
+    const is = intSc(stu.interests||[], opp.domain||"", opp.description||"");
+    const total = Math.min(ss*.5+ds*.2+ps*.2+is*.1, 1);
+    return {...opp,
+      match_score:+total.toFixed(3),
+      score_breakdown:{skill_similarity:ss,domain_relevance:ds,project_relevance:ps,interest_overlap:is},
+      explanation:buildExplanation(stu,opp,pairs,pm,total),
+      skill_gaps:findGaps(skillArr,opp.required_skills||[]),
+      matched_skills:pairs.map(p=>capitalize(p[0])),
+      days_until_deadline:daysUntil(opp.deadline),
+    };
+  }).sort((a,b)=>b.match_score-a.match_score);
+}
+
+function normalizeSkills(skills) {
+  return skills.map(s=>typeof s==="string"?{name:s,level:"intermediate"}:s);
+}
+
+function computeCareerPaths(stu) {
+  const skillArr = normalizeSkills(stu.skills||[]);
+  return CAREER_PATHS.map(path=>{
+    const [ss] = semSkill(skillArr, [...path.core,...path.advanced.slice(0,3)]);
+    const domBonus = (stu.preferred_domains||[]).some(d=>nn(d).includes(nn(path.id))||path.core.some(c=>nn(d).includes(nn(c))))?0.1:0;
+    const fit = Math.min(ss+domBonus, 1);
+    const have = path.core.filter(c=>skillArr.some(s=>nn(s.name||s).includes(nn(c))||nn(c).includes(nn(s.name||s))));
+    const need = path.core.filter(c=>!have.includes(c));
+    return {...path, fit:+fit.toFixed(3), have, need};
+  }).sort((a,b)=>b.fit-a.fit);
+}
+
+function computeTeamCompatibility(userA, userB) {
+  const aSkills = normalizeSkills(userA.skills||[]).map(s=>nn(s.name||s));
+  const bSkills = normalizeSkills(userB.skills||[]).map(s=>nn(s.name||s));
+  // Complementary: B has skills A doesn't have
+  const bUnique = bSkills.filter(s=>!aSkills.some(a=>a.includes(s)||s.includes(a)));
+  const aUnique = aSkills.filter(s=>!bSkills.some(b=>b.includes(s)||s.includes(b)));
+  const complementarity = Math.min((bUnique.length+aUnique.length)/Math.max(aSkills.length+bSkills.length,1)*2,1);
+  // Domain diversity
+  const aDoms = userA.preferred_domains||[];
+  const bDoms = userB.preferred_domains||[];
+  const domOverlap = aDoms.filter(d=>bDoms.includes(d)).length;
+  const domDiv = 1 - domOverlap/Math.max(aDoms.length,1);
+  const score = +(complementarity*.6 + domDiv*.2 + .2).toFixed(2);
+  const reasons = [];
+  if(bUnique.length>0) reasons.push(`Brings ${bUnique.slice(0,2).map(capitalize).join(", ")}`);
+  if(aUnique.length>0) reasons.push(`You provide ${aUnique.slice(0,2).map(capitalize).join(", ")}`);
+  if(domDiv>.5) reasons.push("Diverse domain backgrounds reduce blind spots");
+  return {score, reasons};
+}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 3 — AUTH ENGINE
+// ════════════════════════════════════════════════════════════
+const AuthContext = createContext(null);
+
+function hashPass(p){
+  let h=0;
+  for(let i=0;i<p.length;i++){h=Math.imul(31,h)+p.charCodeAt(i)|0;}
+  return h.toString(36);
+}
+
+function AuthProvider({children}){
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(()=>{
+    const sess = lsGet("ou_session");
+    if(sess){
+      const users = lsGet("ou_users")||[];
+      const u = users.find(x=>x.id===sess.userId);
+      if(u) setUser(u);
+    }
+    setLoading(false);
+  },[]);
+
+  const register = (data) => {
+    const users = lsGet("ou_users")||[];
+    if(users.some(u=>u.email===data.email)) return {err:"Email already registered"};
+    const newUser = {
+      id:`u_${Date.now()}`,email:data.email,
+      passwordHash:hashPass(data.password),
+      name:data.name, college:data.college||"",
+      createdAt:new Date().toISOString(),
+      skills:[],interests:[],projects:[],preferred_domains:[],
+      courses:[],github:"",linkedin:"",gpa:"",year:"",
+      bookmarks:[],applications:{},
+      isAdmin:users.length===0, // first user is admin
+    };
+    lsSet("ou_users",[...users,newUser]);
+    lsSet("ou_session",{userId:newUser.id});
+    setUser(newUser);
+    return {ok:true, user:newUser};
+  };
+
+  const login = (email, password) => {
+    const users = lsGet("ou_users")||[];
+    const u = users.find(x=>x.email===email);
+    if(!u) return {err:"No account found with this email"};
+    if(u.passwordHash!==hashPass(password)) return {err:"Incorrect password"};
+    lsSet("ou_session",{userId:u.id});
+    setUser(u);
+    return {ok:true};
+  };
+
+  const logout = () => {
+    localStorage.removeItem("ou_session");
+    setUser(null);
+  };
+
+  const updateUser = (updates) => {
+    const users = lsGet("ou_users")||[];
+    const updated = users.map(u=>u.id===user.id?{...u,...updates}:u);
+    lsSet("ou_users",updated);
+    const newUser = {...user,...updates};
+    setUser(newUser);
+    return newUser;
+  };
+
+  const getAllUsers = () => lsGet("ou_users")||[];
+
+  return (
+    <AuthContext.Provider value={{user,loading,register,login,logout,updateUser,getAllUsers}}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+const useAuth = ()=>useContext(AuthContext);
+
+// ════════════════════════════════════════════════════════════
+// MODULE 4 — STORAGE HELPERS
+// ════════════════════════════════════════════════════════════
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+
+// ════════════════════════════════════════════════════════════
+// MODULE 5 — SHARED UI COMPONENTS
+// ════════════════════════════════════════════════════════════
+function DeadlineBadge({days}){
+  if(days<0) return <span className="dl-badge dl-exp">Expired</span>;
+  if(days<=7) return <span className="dl-badge dl-urgent">🔴 {days}d left</span>;
+  if(days<=21) return <span className="dl-badge dl-soon">🟡 {days}d left</span>;
+  return <span className="dl-badge dl-ok">📅 {days}d left</span>;
+}
+
+function ScoreBar({label, value}){
+  const pct=Math.round(value*100);
+  const cls=pct>=70?"high":pct>=45?"mid":"low";
+  return(
+    <div className="score-row">
+      <span className="score-lbl">{label}</span>
+      <div className="score-track"><div className={`score-fill ${cls}`} style={{width:`${pct}%`}}/></div>
+      <span className="score-val">{pct}%</span>
+    </div>
+  );
+}
+
+function TagsInput({value=[],onChange,placeholder}){
+  const [inp,setInp]=useState(""), ref=useRef();
+  const add=v=>{const t=v.trim();if(t&&!value.includes(t))onChange([...value,t]);setInp("");};
+  return(
+    <div className="tags-wrap" onClick={()=>ref.current?.focus()}>
+      {value.map(t=>(
+        <span key={t} className="t-chip">{t}
+          <button className="t-chip-rm" onClick={e=>{e.stopPropagation();onChange(value.filter(x=>x!==t))}}>×</button>
+        </span>
+      ))}
+      <input ref={ref} className="t-inp" value={inp} onChange={e=>setInp(e.target.value)}
+        onKeyDown={e=>{if(["Enter","Tab",","].includes(e.key)){e.preventDefault();add(inp);}if(e.key==="Backspace"&&!inp&&value.length)onChange(value.slice(0,-1));}}
+        onBlur={()=>inp&&add(inp)} placeholder={value.length?"":placeholder||"Press Enter to add"}/>
+    </div>
+  );
+}
+
+function SkillsInput({value=[],onChange}){
+  const [inp,setInp]=useState(""), ref=useRef();
+  const skills = value.map(s=>typeof s==="string"?{name:s,level:"intermediate"}:s);
+
+  const add=()=>{
+    const t=inp.trim();
+    if(t&&!skills.some(s=>s.name===t)){onChange([...skills,{name:t,level:"intermediate"}]);}
+    setInp("");
+  };
+  const setLevel=(name,level)=>onChange(skills.map(s=>s.name===name?{...s,level}:s));
+  const remove=name=>onChange(skills.filter(s=>s.name!==name));
+
+  const LEVELS=[{id:"beginner",lbl:"Beg"},{id:"intermediate",lbl:"Int"},{id:"advanced",lbl:"Adv"}];
+
+  return(
+    <div>
+      <div style={{display:"flex",gap:8,marginBottom:10}}>
+        <input ref={ref} className="inp" value={inp} onChange={e=>setInp(e.target.value)}
+          onKeyDown={e=>e.key==="Enter"&&add()} placeholder="Type skill name and press Enter…" style={{flex:1}}/>
+        <button className="btn btn-cyan btn-sm" onClick={add}>Add</button>
+      </div>
+      {skills.map(s=>(
+        <div key={s.name} className="skill-entry">
+          <span className="skill-name">{s.name}</span>
+          <div className="skill-level-btns">
+            {LEVELS.map(l=>(
+              <button key={l.id} className={`slvl-btn ${s.level===l.id?`active-${l.id.substring(0,3)}`:""}`}
+                onClick={()=>setLevel(s.name,l.id)}>{l.lbl}</button>
+            ))}
+          </div>
+          <button className="skill-rm-btn" onClick={()=>remove(s.name)}>×</button>
+        </div>
+      ))}
+      {!skills.length&&<div style={{fontSize:12,color:"var(--text4)",textAlign:"center",padding:"14px 0",border:"2px dashed var(--border)",borderRadius:"var(--r-md)"}}>Add skills above to power AI matching</div>}
+    </div>
+  );
+}
+
+function Toast({message,type,onClose}){
+  useEffect(()=>{const t=setTimeout(onClose,3500);return()=>clearTimeout(t);},[]);
+  const ico={success:"✅",error:"❌",info:"ℹ️"}[type]||"📢";
+  return <div className={`toast ${type}`}>{ico} {message}</div>;
+}
+
+function getLogoStyle(opp){
+  return opp.logoBg?{background:opp.logoBg,color:opp.logoColor}:{background:"var(--bg2)",color:"var(--text2)"};
+}
+
+function getTypeCls(t){return{Internship:"tp-intern",Hackathon:"tp-hack",Research:"tp-research",Competition:"tp-comp",Scholarship:"tp-schol"}[t]||"tp-intern";}
+
+function matchCls(pct){return pct>=70?"high":pct>=50?"mid":pct>=30?"low":"vlow";}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 6 — OPP CARD + DRAWER
+// ════════════════════════════════════════════════════════════
+function OppCard({opp, onClick, bookmarked, onBookmark, appStatus}){
+  const pct=Math.round((opp.match_score||0)*100);
+  const days=opp.days_until_deadline??daysUntil(opp.deadline);
+  const isMatch=skill=>(opp.matched_skills||[]).some(m=>m.toLowerCase().includes(skill.toLowerCase().split(" ")[0])||skill.toLowerCase().includes(m.toLowerCase().split(" ")[0]));
+
+  return(
+    <div className={`opp-card ${pct>=80?"top-match":""} fade-in`} onClick={()=>onClick(opp)}>
+      <div className="opp-card-logo" style={getLogoStyle(opp)}>{opp.logo||opp.company?.[0]}</div>
+      <div className="opp-card-body">
+        <div className="opp-card-hdr">
+          <div>
+            <div className="opp-title">{opp.title}</div>
+            <div className="opp-company">
+              <span>{opp.company}</span>
+              <span className={`type-pill ${getTypeCls(opp.type)}`}>{opp.type}</span>
+              {opp.remote&&<span style={{fontSize:10,color:"var(--green2)",background:"var(--green-bg)",border:"1px solid rgba(34,197,94,.2)",padding:"1px 6px",borderRadius:99}}>🌐 Remote</span>}
+              {appStatus&&<span className={`tracker-status ${appStatus==="saved"?"ts-saved":appStatus==="applied"?"ts-applied":appStatus==="interview"?"ts-interview":"ts-rejected"}`}>{appStatus}</span>}
+            </div>
+          </div>
+          {opp.match_score!=null&&(
+            <div className="match-ring-wrap">
+              <div className={`match-pct ${matchCls(pct)}`}>{pct}%</div>
+              <div className="match-lbl">match</div>
+            </div>
+          )}
+        </div>
+
+        <div className="opp-meta">
+          <span className="opp-meta-item">📍 {opp.location}</span>
+          <span className="opp-meta-item">🗂 {opp.domain}</span>
+          {opp.stipend&&<span className="opp-meta-item" style={{color:"var(--green2)",fontWeight:600}}>💰 {opp.stipend}</span>}
+          {opp.prize&&<span className="opp-meta-item" style={{color:"var(--amber2)",fontWeight:600}}>🏅 {opp.prize}</span>}
+        </div>
+
+        <p className="opp-desc">{opp.description}</p>
+
+        {opp.explanation&&(
+          <div className="ai-box">
+            <div className="ai-box-lbl">✦ AI Insight</div>
+            <p className="ai-box-txt">{opp.explanation}</p>
+          </div>
+        )}
+
+        <div className="opp-footer">
+          <div className="opp-skills">
+            {(opp.required_skills||[]).slice(0,4).map(s=>(
+              <span key={s} className={`skill-tag ${isMatch(s)?"match":""}`}>{s}</span>
+            ))}
+            {(opp.skill_gaps||[]).slice(0,1).map(s=>(
+              <span key={s} className="skill-tag gap">+{s}</span>
+            ))}
+          </div>
+          <div style={{display:"flex",alignItems:"center",gap:7,flexShrink:0}}>
+            <DeadlineBadge days={days}/>
+            <button className="btn-icon btn btn-ghost" onClick={e=>{e.stopPropagation();onBookmark(opp.id);}}
+              title={bookmarked?"Remove bookmark":"Bookmark"}>
+              {bookmarked?"🔖":"🏷️"}
+            </button>
+            <button className={`apply-btn ${pct>=65?"filled":""}`} onClick={e=>e.stopPropagation()}>
+              {pct>=65?"Easy Apply":"View"}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function OppDrawer({opp, onClose, bookmarked, onBookmark, appStatus, onStatusChange}){
+  const pct=Math.round((opp.match_score||0)*100);
+  const ls=getLogoStyle(opp);
+  const isMatch=skill=>(opp.matched_skills||[]).some(m=>m.toLowerCase().includes(skill.toLowerCase().split(" ")[0])||skill.toLowerCase().includes(m.toLowerCase().split(" ")[0]));
+
+  const STATUSES=[{id:"saved",lbl:"Saved"},{id:"applied",lbl:"Applied"},{id:"interview",lbl:"Interview"},{id:"rejected",lbl:"Rejected"}];
+
+  return(
+    <div className="overlay" onClick={e=>{if(e.target===e.currentTarget)onClose();}}>
+      <div className="drawer slide-up">
+        <div className="drawer-topbar">
+          <span className="drawer-topbar-title">Opportunity Details</span>
+          <div style={{display:"flex",gap:7}}>
+            <button className="btn btn-ghost btn-sm" onClick={()=>onBookmark(opp.id)}>{bookmarked?"🔖 Saved":"🏷️ Save"}</button>
+            <button className="drawer-close" onClick={onClose}>×</button>
+          </div>
+        </div>
+        <div className="drawer-body">
+          {/* Company header */}
+          <div style={{display:"flex",gap:16,marginBottom:20,paddingBottom:20,borderBottom:"1px solid var(--border)"}}>
+            <div style={{...ls,width:68,height:68,borderRadius:"var(--r-xl)",border:"1px solid var(--border)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:24,fontWeight:800,flexShrink:0}}>
+              {opp.logo||opp.company?.[0]}
+            </div>
+            <div>
+              <h2 style={{fontSize:19,fontWeight:800,color:"var(--text0)",lineHeight:1.2,marginBottom:4,letterSpacing:"-.4px"}}>{opp.title}</h2>
+              <div style={{fontSize:13,color:"var(--text3)",marginBottom:8}}>{opp.company} · {opp.location}</div>
+              <div style={{display:"flex",gap:7,flexWrap:"wrap",alignItems:"center"}}>
+                <span className={`type-pill ${getTypeCls(opp.type)}`}>{opp.type}</span>
+                <DeadlineBadge days={opp.days_until_deadline??daysUntil(opp.deadline)}/>
+                {opp.stipend&&<span style={{fontSize:12,color:"var(--green2)",fontWeight:600}}>💰 {opp.stipend}</span>}
+                {opp.prize&&<span style={{fontSize:12,color:"var(--amber2)",fontWeight:600}}>🏅 {opp.prize}</span>}
+                {opp.remote&&<span style={{fontSize:11,color:"var(--cyan2)"}}>🌐 Remote</span>}
+              </div>
+            </div>
+          </div>
+
+          {/* Application status tracker */}
+          <div className="drawer-sec">
+            <div className="drawer-sec-title">Application Status</div>
+            <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+              {STATUSES.map(s=>(
+                <button key={s.id} className={`btn btn-sm ${appStatus===s.id?"btn-primary":"btn-ghost"}`}
+                  onClick={()=>onStatusChange(opp.id,s.id)}>{s.lbl}</button>
+              ))}
+              {appStatus&&<button className="btn btn-sm btn-danger" onClick={()=>onStatusChange(opp.id,null)}>Clear</button>}
+            </div>
+          </div>
+
+          {/* AI match section */}
+          {opp.match_score!=null&&<>
+            <div className="drawer-sec">
+              <div className="drawer-sec-title">AI Match Analysis</div>
+              <div style={{display:"flex",gap:18,background:"var(--bg2)",borderRadius:"var(--r-lg)",padding:"14px 16px",marginBottom:12,border:"1px solid var(--border)"}}>
+                <div style={{textAlign:"center",flexShrink:0}}>
+                  <div className={`match-pct ${matchCls(pct)}`} style={{fontSize:36}}>{pct}%</div>
+                  <div style={{fontSize:10,color:"var(--text4)",fontWeight:700,textTransform:"uppercase",letterSpacing:".05em"}}>Match</div>
+                </div>
+                <div style={{flex:1}}>
+                  <ScoreBar label="Skill Similarity" value={opp.score_breakdown?.skill_similarity||0}/>
+                  <ScoreBar label="Domain Relevance" value={opp.score_breakdown?.domain_relevance||0}/>
+                  <ScoreBar label="Project Fit" value={opp.score_breakdown?.project_relevance||0}/>
+                  <ScoreBar label="Interest Overlap" value={opp.score_breakdown?.interest_overlap||0}/>
+                </div>
+              </div>
+            </div>
+
+            {opp.explanation&&(
+              <div className="drawer-sec">
+                <div className="drawer-sec-title">Why You Match</div>
+                <div className="ai-box">
+                  <div className="ai-box-lbl">✦ AI Analysis</div>
+                  <p className="ai-box-txt">{opp.explanation}</p>
+                </div>
+              </div>
+            )}
+
+            {(opp.skill_gaps||[]).length>0&&(
+              <div className="drawer-sec">
+                <div className="drawer-sec-title">Skills to Develop First</div>
+                <div style={{display:"flex",flexWrap:"wrap",gap:5,marginBottom:8}}>
+                  {opp.skill_gaps.map(s=><span key={s} className="skill-tag gap">+ {s}</span>)}
+                </div>
+                <div style={{fontSize:12,color:"var(--text3)",background:"var(--amber-bg)",border:"1px solid rgba(245,158,11,.2)",borderRadius:"var(--r-md)",padding:"9px 12px"}}>
+                  💡 Learning these skills would boost your match score by an estimated 15–25%.
+                </div>
+              </div>
+            )}
+          </>}
+
+          <div className="drawer-sec">
+            <div className="drawer-sec-title">About</div>
+            <p style={{fontSize:13.5,color:"var(--text2)",lineHeight:1.75}}>{opp.description}</p>
+          </div>
+
+          <div className="drawer-sec">
+            <div className="drawer-sec-title">Details</div>
+            <div className="info-grid">
+              {[["Domain",opp.domain],["Location",opp.location||"N/A"],["Deadline",opp.deadline],["Type",opp.type]].map(([l,v])=>(
+                <div key={l} className="info-cell"><div className="info-cell-lbl">{l}</div><div className="info-cell-val">{v}</div></div>
+              ))}
+            </div>
+          </div>
+
+          <div className="drawer-sec">
+            <div className="drawer-sec-title">Required Skills</div>
+            <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
+              {(opp.required_skills||[]).map(s=>{
+                const m=isMatch(s);
+                return<span key={s} className={`skill-tag ${m?"match":""}`}>{m?"✓ ":""}{s}</span>;
+              })}
+            </div>
+          </div>
+
+          <div style={{display:"flex",gap:9,paddingTop:6}}>
+            <button className="btn btn-primary" style={{flex:1,justifyContent:"center"}}>Apply Now →</button>
+            <button className="btn btn-ghost" onClick={onClose}>Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 7 — AUTH PAGES
+// ════════════════════════════════════════════════════════════
+function AuthPage({onSwitch, mode}){
+  const {register,login} = useAuth();
+  const [form,setForm]=useState({name:"",email:"",password:"",college:""});
+  const [err,setErr]=useState("");
+  const [loading,setLoading]=useState(false);
+  const sf=(k,v)=>setForm(p=>({...p,[k]:v}));
+
+  const submit=async()=>{
+    setErr("");setLoading(true);
+    await new Promise(r=>setTimeout(r,500));
+    if(mode==="login"){
+      const res=login(form.email,form.password);
+      if(res.err)setErr(res.err);
+    } else {
+      if(!form.name||!form.email||!form.password){setErr("All fields are required.");setLoading(false);return;}
+      if(form.password.length<6){setErr("Password must be at least 6 characters.");setLoading(false);return;}
+      const res=register(form);
+      if(res.err)setErr(res.err);
+    }
+    setLoading(false);
+  };
+
+  return(
+    <div className="auth-page">
+      <div className="auth-bg-grid"/>
+      <div className="auth-bg-glow"/>
+      <div className="auth-card fade-in">
+        <div className="auth-logo">
+          <div className="auth-logo-mark">O</div>
+          <div>
+            <div className="auth-logo-text">OpportUnity</div>
+            <div style={{fontSize:10,color:"var(--text4)",textAlign:"center",letterSpacing:".08em",fontWeight:600}}>AI CAREER PLATFORM</div>
+          </div>
+        </div>
+        <div className="auth-title">{mode==="login"?"Welcome back":"Create account"}</div>
+        <div className="auth-sub">{mode==="login"?"Sign in to your career dashboard":"Start matching with opportunities today"}</div>
+
+        {err&&<div className="auth-err">⚠️ {err}</div>}
+
+        <div className="auth-form">
+          {mode==="register"&&(
+            <div className="inp-row">
+              <div className="inp-grp"><label className="inp-lbl">Full Name</label><input className="inp" value={form.name} onChange={e=>sf("name",e.target.value)} placeholder="Arjun Mehta" onKeyDown={e=>e.key==="Enter"&&submit()}/></div>
+              <div className="inp-grp"><label className="inp-lbl">College</label><input className="inp" value={form.college} onChange={e=>sf("college",e.target.value)} placeholder="IIT Delhi" onKeyDown={e=>e.key==="Enter"&&submit()}/></div>
+            </div>
+          )}
+          <div className="inp-grp"><label className="inp-lbl">Email</label><input className="inp" type="email" value={form.email} onChange={e=>sf("email",e.target.value)} placeholder="you@email.com" onKeyDown={e=>e.key==="Enter"&&submit()}/></div>
+          <div className="inp-grp"><label className="inp-lbl">Password</label><input className="inp" type="password" value={form.password} onChange={e=>sf("password",e.target.value)} placeholder={mode==="register"?"Min. 6 characters":"••••••••"} onKeyDown={e=>e.key==="Enter"&&submit()}/></div>
+          <button className={`btn btn-primary btn-full ${loading?"btn-loading":""}`} onClick={submit}>
+            {loading?"⏳ Please wait…":mode==="login"?"Sign In →":"Create Account →"}
+          </button>
+        </div>
+
+        <div className="auth-divider"><span>or try a demo</span></div>
+        <button className="btn btn-ghost btn-full" onClick={()=>{
+          const res=login("demo@opportun.ity","demo123");
+          if(res.err){
+            register({name:"Demo Student",email:"demo@opportun.ity",password:"demo123",college:"IIT Delhi"});
+            // Pre-fill demo profile
+            setTimeout(()=>{
+              const users=lsGet("ou_users")||[];
+              const demo=users.find(u=>u.email==="demo@opportun.ity");
+              if(demo){
+                const updated=users.map(u=>u.email==="demo@opportun.ity"?{...u,
+                  skills:[{name:"Python",level:"advanced"},{name:"Machine Learning",level:"intermediate"},{name:"Image Classification",level:"intermediate"},{name:"TensorFlow",level:"beginner"},{name:"Data Analysis",level:"intermediate"}],
+                  preferred_domains:["AI/ML","Computer Vision"],
+                  interests:["AI Research","Open Source","Healthcare AI"],
+                  projects:[{id:"p1",title:"Skin Disease Classifier",description:"Built CNN using ResNet50 transfer learning achieving 94% accuracy on dermoscopy images. Used TensorFlow and Python.",tech:["Python","TensorFlow","CNN","OpenCV"],link:"github.com/demo"},{id:"p2",title:"Sentiment Analyser",description:"NLP pipeline for Twitter sentiment analysis using BERT fine-tuning. Deployed as REST API with Flask.",tech:["Python","NLP","BERT","Flask"],link:""}],
+                  courses:["Deep Learning","Computer Vision","Statistics","Data Structures"],
+                  year:"3rd Year",gpa:"8.7/10"
+                }:u);
+                lsSet("ou_users",updated);
+              }
+            },100);
+          }
+        }}>🚀 Try Demo Account</button>
+
+        <div className="auth-switch">
+          {mode==="login"?<>Don't have an account? <a onClick={()=>onSwitch("register")}>Sign up free</a></>:<>Already have an account? <a onClick={()=>onSwitch("login")}>Sign in</a></>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 8 — PROFILE PAGE
+// ════════════════════════════════════════════════════════════
+const DOMAINS=["AI/ML","Web Development","Data Science","Cybersecurity","Robotics/Systems","Cloud/DevOps","Computer Vision","General STEM"];
+
+function ProfilePage({onSave}){
+  const {user} = useAuth();
+  const [f,setF]=useState({...user});
+  const [projForm,setProjForm]=useState({title:"",description:"",tech:[],link:""});
+  const [showProjForm,setShowProjForm]=useState(false);
+  const sf=(k,v)=>setF(p=>({...p,[k]:v}));
+
+  const addProject=()=>{
+    if(!projForm.title||!projForm.description)return;
+    const projs=[...(f.projects||[]),{...projForm,id:`p_${Date.now()}`}];
+    sf("projects",projs);setProjForm({title:"",description:"",tech:[],link:""});setShowProjForm(false);
+  };
+  const tog=d=>sf("preferred_domains",f.preferred_domains?.includes(d)?f.preferred_domains.filter(x=>x!==d):[...(f.preferred_domains||[]),d]);
+
+  return(
+    <div>
+      <div className="page-hdr">
+        <div><div className="page-title">My Profile</div><div className="page-sub">Your data powers AI matching across all features</div></div>
+        <div className="page-hdr-actions">
+          <button className="btn btn-ghost btn-sm" onClick={()=>setF({...user})}>Reset</button>
+          <button className="btn btn-primary" onClick={()=>onSave(f)}>Save & Run AI Match →</button>
+        </div>
+      </div>
+
+      {/* Identity */}
+      <div className="form-sec">
+        <div className="form-sec-hdr"><span className="form-sec-ico">👤</span><div><div className="form-sec-title">Personal Information</div><div className="form-sec-desc">Basic info shown on your profile card</div></div></div>
+        <div className="form-sec-body">
+          <div className="form-grid">
+            <div className="form-grp"><label className="form-lbl">Full Name</label><input className="inp" value={f.name||""} onChange={e=>sf("name",e.target.value)} placeholder="Your Name"/></div>
+            <div className="form-grp"><label className="form-lbl">Email</label><input className="inp" value={f.email||""} disabled style={{opacity:.6}}/></div>
+            <div className="form-grp"><label className="form-lbl">College / University</label><input className="inp" value={f.college||""} onChange={e=>sf("college",e.target.value)} placeholder="IIT Delhi"/></div>
+            <div className="form-grp"><label className="form-lbl">Year of Study</label>
+              <select className="inp" value={f.year||""} onChange={e=>sf("year",e.target.value)}>
+                <option value="">Select year</option>
+                {["1st Year","2nd Year","3rd Year","4th Year","Graduate","PhD"].map(y=><option key={y}>{y}</option>)}
+              </select>
+            </div>
+            <div className="form-grp"><label className="form-lbl">GPA / CGPA</label><input className="inp" value={f.gpa||""} onChange={e=>sf("gpa",e.target.value)} placeholder="8.7/10"/></div>
+          </div>
+        </div>
+      </div>
+
+      {/* Links */}
+      <div className="form-sec">
+        <div className="form-sec-hdr"><span className="form-sec-ico">🔗</span><div><div className="form-sec-title">Professional Links</div><div className="form-sec-desc">Optional — helps with networking features</div></div></div>
+        <div className="form-sec-body">
+          <div className="form-grid">
+            <div className="form-grp"><label className="form-lbl">GitHub URL</label><input className="inp" value={f.github||""} onChange={e=>sf("github",e.target.value)} placeholder="github.com/username"/></div>
+            <div className="form-grp"><label className="form-lbl">LinkedIn URL</label><input className="inp" value={f.linkedin||""} onChange={e=>sf("linkedin",e.target.value)} placeholder="linkedin.com/in/username"/></div>
+          </div>
+        </div>
+      </div>
+
+      {/* Skills with levels */}
+      <div className="form-sec">
+        <div className="form-sec-hdr"><span className="form-sec-ico">⚡</span><div><div className="form-sec-title">Technical Skills <span className="form-lbl hint">Drives 50% of AI match score</span></div><div className="form-sec-desc">Set proficiency levels: Beginner → Intermediate → Advanced</div></div></div>
+        <div className="form-sec-body">
+          <SkillsInput value={f.skills||[]} onChange={v=>sf("skills",v)}/>
+        </div>
+      </div>
+
+      {/* Background */}
+      <div className="form-sec">
+        <div className="form-sec-hdr"><span className="form-sec-ico">📚</span><div><div className="form-sec-title">Background &amp; Interests</div><div className="form-sec-desc">Used for interest-based matching and teammate recommendations</div></div></div>
+        <div className="form-sec-body">
+          <div className="form-grid">
+            <div className="form-grp"><label className="form-lbl">Career Interests</label><TagsInput value={f.interests||[]} onChange={v=>sf("interests",v)} placeholder="AI Research, Open Source…"/></div>
+            <div className="form-grp"><label className="form-lbl">Courses Completed</label><TagsInput value={f.courses||[]} onChange={v=>sf("courses",v)} placeholder="Deep Learning, Algorithms…"/></div>
+          </div>
+        </div>
+      </div>
+
+      {/* Projects */}
+      <div className="form-sec">
+        <div className="form-sec-hdr"><span className="form-sec-ico">🚀</span>
+          <div style={{flex:1}}><div className="form-sec-title">Projects <span className="form-lbl hint">Drives 20% of AI match score</span></div><div className="form-sec-desc">Detailed descriptions improve semantic matching significantly</div></div>
+          <button className="btn btn-cyan btn-sm" onClick={()=>setShowProjForm(p=>!p)}>+ Add Project</button>
+        </div>
+        <div className="form-sec-body">
+          {showProjForm&&(
+            <div style={{background:"var(--bg2)",border:"1px solid var(--border)",borderRadius:"var(--r-lg)",padding:16,marginBottom:14}}>
+              <div className="form-grid" style={{marginBottom:12}}>
+                <div className="form-grp"><label className="form-lbl">Project Title</label><input className="inp" value={projForm.title} onChange={e=>setProjForm(p=>({...p,title:e.target.value}))} placeholder="Skin Disease Classifier"/></div>
+                <div className="form-grp"><label className="form-lbl">GitHub / Demo Link</label><input className="inp" value={projForm.link} onChange={e=>setProjForm(p=>({...p,link:e.target.value}))} placeholder="github.com/you/project"/></div>
+                <div className="form-grp form-full"><label className="form-lbl">Description <span className="hint">Be specific — AI reads this</span></label><textarea className="inp" value={projForm.description} onChange={e=>setProjForm(p=>({...p,description:e.target.value}))} placeholder="Built a CNN-based classifier using ResNet50 transfer learning to detect skin diseases from dermoscopy images with 94% accuracy. Used TensorFlow, OpenCV, and Python." rows={3}/></div>
+                <div className="form-grp form-full"><label className="form-lbl">Tech Stack Used</label><TagsInput value={projForm.tech} onChange={v=>setProjForm(p=>({...p,tech:v}))} placeholder="Python, TensorFlow, React…"/></div>
+              </div>
+              <div style={{display:"flex",gap:8}}>
+                <button className="btn btn-primary btn-sm" onClick={addProject}>Add Project</button>
+                <button className="btn btn-ghost btn-sm" onClick={()=>setShowProjForm(false)}>Cancel</button>
+              </div>
+            </div>
+          )}
+
+          {(f.projects||[]).map((p,i)=>(
+            <div key={p.id||i} style={{background:"var(--bg2)",border:"1px solid var(--border)",borderRadius:"var(--r-lg)",padding:"12px 14px",marginBottom:8,display:"flex",gap:12,alignItems:"flex-start"}}>
+              <span style={{fontSize:20,flexShrink:0,marginTop:2}}>🚀</span>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{fontWeight:700,fontSize:14,color:"var(--text0)",marginBottom:2}}>{p.title||p}</div>
+                {p.description&&<div style={{fontSize:12.5,color:"var(--text2)",lineHeight:1.6,marginBottom:6}}>{p.description}</div>}
+                {p.tech?.length>0&&<div style={{display:"flex",flexWrap:"wrap",gap:4}}>{p.tech.map(t=><span key={t} className="skill-tag">{t}</span>)}</div>}
+                {p.link&&<a href={`https://${p.link}`} style={{fontSize:11,color:"var(--accent2)",marginTop:4,display:"block"}}>🔗 {p.link}</a>}
+              </div>
+              <button className="btn btn-danger btn-xs" onClick={()=>sf("projects",(f.projects||[]).filter((_,j)=>j!==i))}>Remove</button>
+            </div>
+          ))}
+          {!(f.projects||[]).length&&<div style={{fontSize:12,color:"var(--text4)",textAlign:"center",padding:"20px 0",border:"2px dashed var(--border)",borderRadius:"var(--r-md)"}}>No projects yet — click "+ Add Project" above</div>}
+        </div>
+      </div>
+
+      {/* Preferred Domains */}
+      <div className="form-sec">
+        <div className="form-sec-hdr"><span className="form-sec-ico">🎯</span><div><div className="form-sec-title">Preferred Domains <span className="form-lbl hint">Drives 20% of AI match score</span></div></div></div>
+        <div className="form-sec-body">
+          <div className="domain-grid">
+            {DOMAINS.map(d=><button key={d} className={`domain-chip ${(f.preferred_domains||[]).includes(d)?"on":""}`} onClick={()=>tog(d)}>{(f.preferred_domains||[]).includes(d)?"✓ ":""}{d}</button>)}
+          </div>
+        </div>
+      </div>
+
+      <div style={{display:"flex",justifyContent:"flex-end",gap:9,paddingBottom:32}}>
+        <button className="btn btn-ghost" onClick={()=>setF({...user})}>Discard Changes</button>
+        <button className="btn btn-primary" onClick={()=>onSave(f)}>Save Profile &amp; Run AI Match →</button>
+      </div>
+    </div>
+  );
+}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 9 — ANALYTICS PAGE
+// ════════════════════════════════════════════════════════════
+function AnalyticsPage({profile, opportunities}){
+  if(!profile||!opportunities?.length)
+    return <div className="empty"><div className="empty-ico">📊</div><div className="empty-title">No analytics yet</div><p className="empty-desc">Save your profile and run AI matching to unlock insights.</p></div>;
+
+  const typeDist={};opportunities.forEach(o=>{typeDist[o.type]=(typeDist[o.type]||0)+1;});
+  const maxT=Math.max(...Object.values(typeDist));
+  const tColors={Internship:"var(--accent)",Hackathon:"var(--amber)",Research:"var(--purple)",Competition:"var(--red)",Scholarship:"var(--green)"};
+
+  const domGroups={};opportunities.forEach(o=>{if(!domGroups[o.domain])domGroups[o.domain]=[];domGroups[o.domain].push(o.match_score);});
+  const domAvg=Object.entries(domGroups).map(([d,v])=>({d,avg:Math.round(v.reduce((a,b)=>a+b,0)/v.length*100)})).sort((a,b)=>b.avg-a.avg);
+
+  const gapFreq={};opportunities.slice(0,15).forEach(o=>(o.skill_gaps||[]).forEach(g=>{gapFreq[g]=(gapFreq[g]||0)+1;}));
+  const topGaps=Object.entries(gapFreq).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const maxGap=topGaps[0]?.[1]||1;
+
+  const strong=opportunities.filter(o=>o.match_score>=.7).length;
+  const good=opportunities.filter(o=>o.match_score>=.5&&o.match_score<.7).length;
+  const weak=opportunities.filter(o=>o.match_score<.5).length;
+  const avgSc=Math.round(opportunities.reduce((a,o)=>a+o.match_score,0)/opportunities.length*100);
+
+  const skills=normalizeSkills(profile.skills||[]);
+  const si=[
+    {l:"Skills",v:Math.min(skills.length/10,1),c:skills.length,m:10},
+    {l:"Advanced Skills",v:Math.min(skills.filter(s=>s.level==="advanced").length/3,1),c:skills.filter(s=>s.level==="advanced").length,m:3},
+    {l:"Projects",v:Math.min((profile.projects?.length||0)/4,1),c:profile.projects?.length||0,m:4},
+    {l:"Courses",v:Math.min((profile.courses?.length||0)/6,1),c:profile.courses?.length||0,m:6},
+    {l:"Domains",v:Math.min((profile.preferred_domains?.length||0)/4,1),c:profile.preferred_domains?.length||0,m:4},
+  ];
+  const profSc=Math.round(si.reduce((a,x)=>a+x.v,0)/si.length*100);
+  const r=32,circ=2*Math.PI*r;
+
+  // Skill level distribution
+  const lvlDist={beginner:0,intermediate:0,advanced:0};
+  skills.forEach(s=>{lvlDist[s.level||"intermediate"]++;});
+
+  return(
+    <div>
+      <div className="page-hdr"><div><div className="page-title">Analytics</div><div className="page-sub">Insights from your AI matching results</div></div></div>
+
+      <div className="stats-grid stagger">
+        <div className="stat-card"><div className="stat-card-glow" style={{background:"var(--accent)"}}/><div className="stat-ico">🎯</div><div className="stat-num">{avgSc}%</div><div className="stat-lbl">Avg Match Score</div></div>
+        <div className="stat-card"><div className="stat-card-glow" style={{background:"var(--green)"}}/><div className="stat-ico">⭐</div><div className="stat-num" style={{color:"var(--green2)"}}>{strong}</div><div className="stat-lbl">Strong Matches ≥70%</div></div>
+        <div className="stat-card"><div className="stat-card-glow" style={{background:"var(--amber)"}}/><div className="stat-ico">📈</div><div className="stat-num" style={{color:"var(--amber2)"}}>{good}</div><div className="stat-lbl">Good Matches 50–70%</div></div>
+        <div className="stat-card"><div className="stat-card-glow" style={{background:"var(--cyan)"}}/><div className="stat-ico">🔢</div><div className="stat-num" style={{color:"var(--cyan2)"}}>{skills.length}</div><div className="stat-lbl">Skills in Profile</div></div>
+      </div>
+
+      <div className="analytics-grid">
+        <div className="an-card">
+          <div className="an-title">Opportunities by Type</div>
+          <div className="an-sub">{opportunities.length} total across all types</div>
+          {Object.entries(typeDist).map(([type,count])=>(
+            <div key={type} className="h-bar-row">
+              <span className="h-bar-lbl">{type}</span>
+              <div className="h-bar-track"><div className="h-bar-fill" style={{width:`${(count/maxT)*100}%`,background:tColors[type]||"var(--accent)"}}>{count}</div></div>
+            </div>
+          ))}
+        </div>
+
+        <div className="an-card">
+          <div className="an-title">Match by Domain</div>
+          <div className="an-sub">Average match score per domain</div>
+          {domAvg.map(({d,avg})=>(
+            <div key={d} className="h-bar-row">
+              <span className="h-bar-lbl" style={{fontSize:11,width:96}}>{d}</span>
+              <div className="h-bar-track"><div className="h-bar-fill" style={{width:`${avg}%`,background:avg>=70?"var(--green)":avg>=50?"var(--accent)":"var(--amber)"}}>{avg}%</div></div>
+            </div>
+          ))}
+        </div>
+
+        <div className="an-card">
+          <div className="an-title">🎓 Top Skill Gaps</div>
+          <div className="an-sub">Skills that appear most in opportunities you're missing</div>
+          {topGaps.length===0?<p style={{color:"var(--green2)",fontWeight:600,fontSize:13}}>✓ Excellent! Your skills cover most opportunities.</p>:
+            topGaps.map(([skill,count])=>(
+              <div key={skill} style={{display:"flex",alignItems:"center",gap:8,padding:"5px 0",borderBottom:"1px solid var(--border)"}}>
+                <span style={{fontSize:13,fontWeight:600,color:"var(--text0)",minWidth:0,flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{skill}</span>
+                <div style={{flex:1,height:4,background:"var(--bg2)",borderRadius:3,overflow:"hidden"}}>
+                  <div style={{height:"100%",background:"linear-gradient(90deg,var(--accent),var(--cyan))",borderRadius:3,width:`${(count/maxGap)*100}%`,transition:"width .9s ease"}}/>
+                </div>
+                <span style={{fontSize:11,color:"var(--text3)",flexShrink:0}}>{count} opps</span>
+              </div>
+            ))
+          }
+        </div>
+
+        <div className="an-card">
+          <div className="an-title">Profile Completeness</div>
+          <div className="an-sub">Improve these to boost match scores</div>
+          <div style={{display:"flex",gap:16,marginBottom:14}}>
+            <div className="ring-wrap">
+              <svg width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r={r} fill="none" stroke="var(--bg2)" strokeWidth="6"/>
+                <circle cx="40" cy="40" r={r} fill="none" stroke="var(--accent)" strokeWidth="6" strokeLinecap="round"
+                  strokeDasharray={circ} strokeDashoffset={circ*(1-profSc/100)} style={{transition:"stroke-dashoffset 1s ease"}}/>
+              </svg>
+              <div className="ring-center"><div className="ring-pct">{profSc}%</div><div className="ring-txt">complete</div></div>
+            </div>
+            <div style={{flex:1}}>
+              {si.map(({l,v,c,m})=>(
+                <div key={l} className="strength-row">
+                  <div className="strength-lbl-row"><span className="strength-lbl">{l}</span><span className="strength-val">{c}/{m}</span></div>
+                  <div className="strength-track"><div className="strength-fill" style={{width:`${v*100}%`}}/></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Skill level breakdown */}
+        <div className="an-card">
+          <div className="an-title">🎯 Skill Level Distribution</div>
+          <div className="an-sub">Your proficiency breakdown</div>
+          <div style={{display:"flex",gap:8,marginBottom:12}}>
+            {[["Beginner",lvlDist.beginner,"var(--green)"],["Intermediate",lvlDist.intermediate,"var(--amber)"],["Advanced",lvlDist.advanced,"var(--accent)"]].map(([l,c,col])=>(
+              <div key={l} style={{flex:1,background:"var(--bg2)",border:"1px solid var(--border)",borderRadius:"var(--r-lg)",padding:"12px",textAlign:"center"}}>
+                <div style={{fontSize:24,fontWeight:800,color:col,marginBottom:2}}>{c}</div>
+                <div style={{fontSize:11,color:"var(--text3)",fontWeight:600}}>{l}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{fontSize:12,color:"var(--text3)",lineHeight:1.6,background:"var(--bg2)",border:"1px solid var(--border)",borderRadius:"var(--r-md)",padding:"10px 12px"}}>
+            💡 Levelling up skills from Intermediate → Advanced adds ~5% to your match scores.
+          </div>
+        </div>
+
+        {/* Top matches summary */}
+        <div className="an-card">
+          <div className="an-title">🏆 Your Best Matches</div>
+          <div className="an-sub">Top 5 opportunities by match score</div>
+          {opportunities.slice(0,5).map(opp=>(
+            <div key={opp.id} style={{display:"flex",alignItems:"center",gap:10,padding:"7px 0",borderBottom:"1px solid var(--border)"}}>
+              <div style={{...getLogoStyle(opp),width:30,height:30,borderRadius:"var(--r-sm)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:800,flexShrink:0}}>{opp.logo||opp.company?.[0]}</div>
+              <div style={{flex:1,minWidth:0}}><div style={{fontWeight:600,fontSize:13,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{opp.title}</div><div style={{fontSize:11,color:"var(--text3)"}}>{opp.company}</div></div>
+              <div className={`match-pct ${matchCls(Math.round(opp.match_score*100))}`} style={{fontSize:16}}>{Math.round(opp.match_score*100)}%</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 10 — CAREER PATH PAGE
+// ════════════════════════════════════════════════════════════
+function CareerPathPage({profile}){
+  const [selected,setSelected]=useState(null);
+  if(!profile?.skills?.length)
+    return <div className="empty"><div className="empty-ico">🗺️</div><div className="empty-title">No career data yet</div><p className="empty-desc">Add your skills to see career path predictions.</p></div>;
+
+  const paths = computeCareerPaths(profile);
+  const best = paths[0];
+  const chosen = selected ? paths.find(p=>p.id===selected) : best;
+
+  return(
+    <div>
+      <div className="page-hdr"><div><div className="page-title">Career Path Predictor</div><div className="page-sub">AI-generated career roadmaps based on your current skills</div></div></div>
+
+      <div className="ai-banner">
+        <div className="ai-pulse"/>
+        <div className="ai-banner-txt">Based on your profile, <strong>{best.title}</strong> is your strongest career match at <strong>{Math.round(best.fit*100)}% fit</strong>. Click any path to explore a detailed roadmap.</div>
+      </div>
+
+      <div className="career-cards stagger">
+        {paths.map(path=>(
+          <div key={path.id} className={`career-card ${path.id===best.id?"best":""}`} onClick={()=>setSelected(selected===path.id?null:path.id)} style={{borderColor:selected===path.id?path.color:""}}>
+            {path.id===best.id&&<div className="career-best-badge">Best Fit</div>}
+            <div className="career-card-ico">{path.icon}</div>
+            <div className="career-card-title">{path.title}</div>
+            <div className="career-card-sub">{path.desc}</div>
+            <div className="career-fit-bar"><div className="career-fit-fill" style={{width:`${path.fit*100}%`,background:path.color}}/></div>
+            <div className="career-fit-pct">{Math.round(path.fit*100)}% fit</div>
+          </div>
+        ))}
+      </div>
+
+      {chosen&&(
+        <div className="card fade-in" style={{marginBottom:14}}>
+          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:20,paddingBottom:16,borderBottom:"1px solid var(--border)"}}>
+            <span style={{fontSize:36}}>{chosen.icon}</span>
+            <div>
+              <div style={{fontSize:18,fontWeight:800,color:"var(--text0)",marginBottom:2}}>{chosen.title}</div>
+              <div style={{fontSize:13,color:"var(--text2)"}}>{chosen.desc}</div>
+              <div style={{display:"flex",gap:6,marginTop:6,flexWrap:"wrap"}}>
+                {chosen.roles.map(r=><span key={r} className="skill-tag" style={{background:"var(--bg2)"}}>{r}</span>)}
+              </div>
+            </div>
+            <div style={{marginLeft:"auto",textAlign:"center"}}>
+              <div className={`match-pct ${matchCls(Math.round(chosen.fit*100))}`} style={{fontSize:32}}>{Math.round(chosen.fit*100)}%</div>
+              <div style={{fontSize:11,color:"var(--text4)",fontWeight:700,textTransform:"uppercase"}}>Fit Score</div>
+            </div>
+          </div>
+
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginBottom:20}}>
+            <div>
+              <div style={{fontSize:12,fontWeight:700,color:"var(--green2)",textTransform:"uppercase",letterSpacing:".06em",marginBottom:8}}>✅ Skills You Have ({chosen.have.length}/{chosen.core.length} core)</div>
+              <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
+                {chosen.have.map(s=><span key={s} className="skill-tag" style={{background:"var(--green-bg)",color:"var(--green2)",borderColor:"rgba(34,197,94,.2)"}}>✓ {s}</span>)}
+                {!chosen.have.length&&<span style={{fontSize:12,color:"var(--text3)"}}>No core skills yet — start learning below!</span>}
+              </div>
+            </div>
+            <div>
+              <div style={{fontSize:12,fontWeight:700,color:"var(--red2)",textTransform:"uppercase",letterSpacing:".06em",marginBottom:8}}>📌 Skills to Learn ({chosen.need.length} missing)</div>
+              <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
+                {chosen.need.map(s=><span key={s} className="skill-tag" style={{background:"var(--red-bg)",color:"var(--red2)",borderColor:"rgba(239,68,68,.2)"}}>+ {s}</span>)}
+                {!chosen.need.length&&<span style={{fontSize:12,color:"var(--green2)"}}>✅ You have all core skills!</span>}
+              </div>
+            </div>
+          </div>
+
+          <div style={{fontSize:13,fontWeight:700,color:"var(--text0)",marginBottom:12}}>📍 Learning Roadmap</div>
+          <div className="roadmap-steps">
+            {[
+              {label:"Foundation",skills:chosen.core.slice(0,3),desc:"Build core fundamentals"},
+              {label:"Intermediate",skills:chosen.core.slice(3).concat(chosen.advanced.slice(0,2)),desc:"Expand skill depth"},
+              {label:"Advanced",skills:chosen.advanced.slice(2),desc:"Specialise and differentiate"},
+              {label:"Job Ready",skills:["Portfolio Projects","Open Source Contributions","System Design"],desc:"Apply and land your dream role"},
+            ].map((step,i)=>{
+              const done=step.skills.every(s=>chosen.have.some(h=>h.toLowerCase()===s.toLowerCase()));
+              const active=!done&&(i===0||(step.skills.some(s=>chosen.need.includes(s))));
+              return(
+                <div key={step.label} className="roadmap-step">
+                  <div className="roadmap-step-line">
+                    <div className={`roadmap-dot ${done?"done":active?"active":""}`}>{done?"✓":i+1}</div>
+                    {i<3&&<div className="roadmap-connector"/>}
+                  </div>
+                  <div className="roadmap-content">
+                    <div className="roadmap-title">{step.label} — {step.desc}</div>
+                    <div className="roadmap-skills">
+                      {step.skills.map(s=>{
+                        const h=chosen.have.some(h=>h.toLowerCase()===s.toLowerCase());
+                        return<span key={s} className={`roadmap-skill ${h?"have":"need"}`}>{h?"✓ ":""}{s}</span>;
+                      })}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 11 — TEAMMATE MATCHING
+// ════════════════════════════════════════════════════════════
+function TeammatePage({currentUser}){
+  const {getAllUsers}=useAuth();
+  const allUsers = getAllUsers();
+  const others = allUsers.filter(u=>u.id!==currentUser.id&&(u.skills||[]).length>0);
+
+  if(!currentUser.skills?.length)
+    return <div className="empty"><div className="empty-ico">🤝</div><div className="empty-title">Add skills first</div><p className="empty-desc">Build your profile with skills to find compatible teammates.</p></div>;
+
+  if(!others.length)
+    return <div className="empty"><div className="empty-ico">🤝</div><div className="empty-title">No other users yet</div><p className="empty-desc">Invite friends to join OpportUnity to find compatible teammates!</p></div>;
+
+  const teammates = others.map(u=>({...u,...computeTeamCompatibility(currentUser,u)}))
+    .sort((a,b)=>b.score-a.score);
+
+  const AV_COLORS=["#6366f1","#06b6d4","#22c55e","#f59e0b","#ef4444","#a855f7","#ec4899"];
+
+  return(
+    <div>
+      <div className="page-hdr"><div><div className="page-title">Teammate Finder</div><div className="page-sub">AI-matched teammates with complementary skill sets</div></div></div>
+
+      <div className="ai-banner">
+        <div className="ai-pulse"/>
+        <div className="ai-banner-txt">Compatibility score measures how well you complement each other. <strong>High scores = fewer skill overlaps</strong>, which makes for stronger, more versatile teams.</div>
+      </div>
+
+      {teammates.map((u,i)=>(
+        <div key={u.id} className="team-card fade-in">
+          <div className="team-av" style={{background:AV_COLORS[i%AV_COLORS.length]}}>{u.name?.[0]?.toUpperCase()||"U"}</div>
+          <div style={{flex:1,minWidth:0}}>
+            <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:10,marginBottom:4}}>
+              <div>
+                <div style={{fontWeight:700,fontSize:15,color:"var(--text0)"}}>{u.name}</div>
+                <div style={{fontSize:12,color:"var(--text3)"}}>{u.college||"Student"} {u.year?`· ${u.year}`:""}</div>
+              </div>
+              <div className="team-compat">
+                <div className="team-compat-score">{Math.round(u.score*100)}%</div>
+                <div className="team-compat-lbl">Compat.</div>
+              </div>
+            </div>
+            <div style={{display:"flex",flexWrap:"wrap",gap:4,marginBottom:8}}>
+              {normalizeSkills(u.skills||[]).slice(0,5).map(s=>(
+                <span key={s.name} className="skill-tag" style={s.level==="advanced"?{background:"rgba(99,102,241,.1)",color:"var(--accent2)",borderColor:"rgba(99,102,241,.2)"}:{}}>{s.name}</span>
+              ))}
+            </div>
+            {u.reasons?.length>0&&(
+              <div className="team-why">
+                🤝 {u.reasons.join(" · ")}
+              </div>
+            )}
+            {u.preferred_domains?.length>0&&(
+              <div style={{marginTop:6,fontSize:11,color:"var(--text3)"}}>
+                Interested in: {u.preferred_domains.slice(0,3).join(", ")}
+              </div>
+            )}
+            <div style={{display:"flex",gap:7,marginTop:10}}>
+              {u.github&&<a href={`https://${u.github}`} className="btn btn-ghost btn-xs">🔗 GitHub</a>}
+              {u.linkedin&&<a href={`https://${u.linkedin}`} className="btn btn-ghost btn-xs">💼 LinkedIn</a>}
+              <button className="btn btn-cyan btn-xs">👋 Connect</button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 12 — BOOKMARKS / APPLICATION TRACKER
+// ════════════════════════════════════════════════════════════
+function TrackerPage({user, opps, onViewOpp, onStatusChange}){
+  const [tab,setTab]=useState("all");
+  const apps = user.applications||{};
+  const bookmarks = user.bookmarks||[];
+
+  const tracked = opps.filter(o=>apps[o.id]||bookmarks.includes(o.id)).map(o=>({...o,appStatus:apps[o.id],isBookmarked:bookmarks.includes(o.id)}));
+  const filtered = tab==="all"?tracked:tracked.filter(o=>o.appStatus===tab);
+
+  const STATUS_TABS=[{id:"all",lbl:"All"},{id:"saved",lbl:"Saved"},{id:"applied",lbl:"Applied"},{id:"interview",lbl:"Interview"},{id:"rejected",lbl:"Rejected"}];
+  const counts=STATUS_TABS.reduce((acc,s)=>({...acc,[s.id]:s.id==="all"?tracked.length:tracked.filter(o=>o.appStatus===s.id).length}),{});
+
+  return(
+    <div>
+      <div className="page-hdr"><div><div className="page-title">Application Tracker</div><div className="page-sub">Track your saved opportunities and application progress</div></div></div>
+
+      <div className="filter-bar">
+        {STATUS_TABS.map(s=>(
+          <button key={s.id} className={`f-chip ${tab===s.id?"active":""}`} onClick={()=>setTab(s.id)}>
+            {s.lbl} <span className="f-n">{counts[s.id]}</span>
+          </button>
+        ))}
+      </div>
+
+      {filtered.length===0?(
+        <div className="empty"><div className="empty-ico">📋</div><div className="empty-title">Nothing here yet</div><p className="empty-desc">{tab==="all"?"Bookmark opportunities from the dashboard to track them here.":"No opportunities with this status."}</p></div>
+      ):(
+        <div className="tracker-table">
+          <div className="tracker-row admin-table-hdr" style={{fontSize:11,fontWeight:700,textTransform:"uppercase",letterSpacing:".06em",color:"var(--text3)"}}>
+            <div style={{width:44,flexShrink:0}}/>
+            <div style={{flex:1}}>Opportunity</div>
+            <div style={{width:100,flexShrink:0}}>Deadline</div>
+            <div style={{width:110,flexShrink:0}}>Status</div>
+            <div style={{width:70,flexShrink:0,textAlign:"right"}}>Match</div>
+          </div>
+          {filtered.map(opp=>(
+            <div key={opp.id} className="tracker-row" onClick={()=>onViewOpp(opp)} style={{cursor:"pointer"}}>
+              <div style={{...getLogoStyle(opp),width:40,height:40,borderRadius:"var(--r-md)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:800,flexShrink:0}}>{opp.logo||opp.company?.[0]}</div>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{fontWeight:600,fontSize:13.5,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",color:"var(--text0)"}}>{opp.title}</div>
+                <div style={{fontSize:12,color:"var(--text3)"}}>{opp.company} · {opp.type}</div>
+              </div>
+              <div style={{width:100,flexShrink:0}}><DeadlineBadge days={opp.days_until_deadline??daysUntil(opp.deadline)}/></div>
+              <div style={{width:110,flexShrink:0}}>
+                <select value={opp.appStatus||""} onClick={e=>e.stopPropagation()}
+                  onChange={e=>{e.stopPropagation();onStatusChange(opp.id,e.target.value||null);}}
+                  style={{background:"var(--bg2)",border:"1px solid var(--border)",borderRadius:"var(--r-pill)",padding:"3px 8px",fontSize:11,color:"var(--text0)",cursor:"pointer",fontFamily:"var(--font)",fontWeight:700,outline:"none"}}>
+                  <option value="">— Set status —</option>
+                  <option value="saved">Saved</option>
+                  <option value="applied">Applied</option>
+                  <option value="interview">Interview</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+              <div style={{width:70,flexShrink:0,textAlign:"right"}}>
+                {opp.match_score!=null&&<span className={`match-pct ${matchCls(Math.round(opp.match_score*100))}`} style={{fontSize:15}}>{Math.round(opp.match_score*100)}%</span>}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 13 — AI CHATBOT
+// ════════════════════════════════════════════════════════════
+const CHATBOT_RESPONSES = [
+  {pattern:/opportunities|match|suit|best/i, handler:(user,matched)=>{
+    if(!matched.length) return "Run AI matching first by saving your profile! Once done, I'll show you your top opportunities.";
+    const top=matched.slice(0,3);
+    return `Based on your profile, your top ${top.length} matches are:\n${top.map((o,i)=>`${i+1}. **${o.title}** at ${o.company} — ${Math.round(o.match_score*100)}% match`).join("\n")}\n\nClick any of them on the dashboard to see why they match!`;
+  }},
+  {pattern:/skills|learn|improve|gap/i, handler:(user,matched)=>{
+    const freq={};(matched||[]).slice(0,10).forEach(o=>(o.skill_gaps||[]).forEach(g=>{freq[g]=(freq[g]||0)+1;}));
+    const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    if(!top.length) return "Your skills are well-rounded! Keep adding advanced-level skills to further improve your scores.";
+    return `Your top skill gaps across opportunities are:\n${top.map(([s,c])=>`• **${s}** (needed in ${c} opportunities)`).join("\n")}\n\nFocus on these to significantly boost your match scores!`;
+  }},
+  {pattern:/career|path|become|future/i, handler:(user)=>{
+    if(!user.skills?.length) return "Add your skills to your profile first, then I can predict your best career path!";
+    const paths=computeCareerPaths(user);
+    const best=paths[0];
+    return `Based on your skills, **${best.title}** is your strongest career path at ${Math.round(best.fit*100)}% fit.\n\nYou're missing: ${best.need.slice(0,3).join(", ")} to solidify this path.\n\nCheck the Career Path page for a detailed roadmap! 🗺️`;
+  }},
+  {pattern:/deadline|urgent|soon|closing/i, handler:(user,matched)=>{
+    const urgent=(matched||[]).filter(o=>o.days_until_deadline>=0&&o.days_until_deadline<=21).sort((a,b)=>a.days_until_deadline-b.days_until_deadline);
+    if(!urgent.length) return "No urgent deadlines right now! Take your time to prepare strong applications.";
+    return `⚠️ Closing soon:\n${urgent.slice(0,4).map(o=>`• **${o.title}** — ${o.days_until_deadline} days left`).join("\n")}\n\nDon't miss these!`;
+  }},
+  {pattern:/profile|strong|improve profile/i, handler:(user)=>{
+    const tips=[];
+    const skills=normalizeSkills(user.skills||[]);
+    if(skills.length<5) tips.push("Add more skills (aim for 8–10) to improve matching accuracy");
+    if(!skills.some(s=>s.level==="advanced")) tips.push("Level up some skills to 'Advanced' for a score boost");
+    if(!(user.projects||[]).length) tips.push("Add at least 2–3 detailed project descriptions");
+    if(!(user.preferred_domains||[]).length) tips.push("Select your preferred domains to improve domain matching");
+    if(!tips.length) return "Your profile looks strong! 🌟 Keep adding advanced skills and new projects as you build them.";
+    return `Here's how to strengthen your profile:\n${tips.map(t=>`• ${t}`).join("\n")}`;
+  }},
+  {pattern:/hello|hi|hey|help/i, handler:()=>"👋 Hi! I'm your AI career assistant. Ask me anything about:\n• Your best matched opportunities\n• Skills you should learn\n• Career path predictions\n• Urgent deadlines\n• How to improve your profile"},
+];
+
+function ChatbotPage({user, matched}){
+  const [msgs,setMsgs]=useState([{id:1,role:"bot",text:"👋 Hi! I'm your AI career assistant. Ask me about opportunities, skills to learn, career paths, or how to improve your profile!"}]);
+  const [inp,setInp]=useState("");
+  const [typing,setTyping]=useState(false);
+  const bottomRef=useRef();
+
+  useEffect(()=>{bottomRef.current?.scrollIntoView({behavior:"smooth"});},[msgs]);
+
+  const SUGGESTIONS=["What opportunities suit me?","What skills should I learn?","Best career path for me?","Any urgent deadlines?","How to improve my profile?"];
+
+  const send=async(text)=>{
+    const msg=text||inp;
+    if(!msg.trim())return;
+    setInp("");
+    const userMsg={id:Date.now(),role:"user",text:msg};
+    setMsgs(m=>[...m,userMsg]);
+    setTyping(true);
+    await new Promise(r=>setTimeout(r,800+Math.random()*600));
+    const handler=CHATBOT_RESPONSES.find(r=>r.pattern.test(msg));
+    const response=handler?handler.handler(user,matched):"I'm not sure about that specific question. Try asking about opportunities, skills to learn, your career path, or upcoming deadlines! 😊";
+    setMsgs(m=>[...m,{id:Date.now()+1,role:"bot",text:response}]);
+    setTyping(false);
+  };
+
+  return(
+    <div>
+      <div className="page-hdr"><div><div className="page-title">AI Assistant</div><div className="page-sub">Ask anything about your career opportunities</div></div></div>
+      <div className="chat-container">
+        <div className="chat-header">
+          <div className="chat-bot-av">🤖</div>
+          <div>
+            <div style={{fontWeight:700,fontSize:14,color:"var(--text0)"}}>OpportUnity AI</div>
+            <div style={{fontSize:11,color:"var(--green2)",display:"flex",alignItems:"center",gap:4}}><span style={{width:6,height:6,borderRadius:"50%",background:"var(--green2)",display:"inline-block"}}/>Online</div>
+          </div>
+        </div>
+        <div className="chat-suggestions">
+          {SUGGESTIONS.map(s=><button key={s} className="chat-sugg" onClick={()=>send(s)}>{s}</button>)}
+        </div>
+        <div className="chat-messages">
+          {msgs.map(m=>(
+            <div key={m.id} className={`chat-msg ${m.role}`}>
+              {m.role==="bot"&&<div className="chat-msg-av" style={{background:"linear-gradient(135deg,var(--accent),var(--cyan))"}}>🤖</div>}
+              <div className={`chat-bubble ${m.role}`}
+                dangerouslySetInnerHTML={{__html:m.text.replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br/>")}}/>
+              {m.role==="user"&&<div className="chat-msg-av" style={{background:"linear-gradient(135deg,var(--green),var(--cyan))"}}>{user.name?.[0]?.toUpperCase()||"U"}</div>}
+            </div>
+          ))}
+          {typing&&(
+            <div className="chat-msg bot">
+              <div className="chat-msg-av" style={{background:"linear-gradient(135deg,var(--accent),var(--cyan))"}}>🤖</div>
+              <div className="chat-bubble bot typing"><span/><span/><span/></div>
+            </div>
+          )}
+          <div ref={bottomRef}/>
+        </div>
+        <div className="chat-input-row">
+          <input className="chat-inp" value={inp} onChange={e=>setInp(e.target.value)} onKeyDown={e=>e.key==="Enter"&&send()} placeholder="Ask about opportunities, skills, career paths…"/>
+          <button className="btn btn-primary btn-sm" onClick={()=>send()}>Send →</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 14 — ADMIN PAGE
+// ════════════════════════════════════════════════════════════
+function AdminPage({onAdd, onDelete, opps}){
+  const {getAllUsers}=useAuth();
+  const allUsers=getAllUsers();
+  const [f,setF]=useState({title:"",company:"",type:"Internship",domain:"AI/ML",description:"",deadline:"",location:"Remote",stipend:"",required_skills:[],remote:false});
+  const [tab,setTab]=useState("opps");
+  const sf=(k,v)=>setF(p=>({...p,[k]:v}));
+  const TYPES=["Internship","Hackathon","Research","Competition","Scholarship"];
+  const DOMS=["AI/ML","Web Development","Data Science","Cybersecurity","Robotics/Systems","Cloud/DevOps","Computer Vision","General STEM"];
+
+  const submit=()=>{
+    if(!f.title||!f.description||!f.deadline){alert("Title, Description and Deadline required.");return;}
+    onAdd({...f,id:`custom_${Date.now()}`,logo:f.company?.[0]||"?",logoColor:"#6366f1",logoBg:"rgba(99,102,241,.15)"});
+    setF({title:"",company:"",type:"Internship",domain:"AI/ML",description:"",deadline:"",location:"Remote",stipend:"",required_skills:[],remote:false});
+  };
+
+  return(
+    <div>
+      <div className="page-hdr"><div><div className="page-title">Admin Dashboard</div><div className="page-sub">Manage opportunities and view registered users</div></div></div>
+      <div className="filter-bar" style={{marginBottom:14}}>
+        {[{id:"opps",lbl:"Opportunities"},{id:"users",lbl:"Users"},{id:"add",lbl:"+ Add Opportunity"}].map(t=>(
+          <button key={t.id} className={`f-chip ${tab===t.id?"active":""}`} onClick={()=>setTab(t.id)}>{t.lbl}</button>
+        ))}
+      </div>
+
+      {tab==="add"&&(
+        <div className="form-sec">
+          <div className="form-sec-hdr"><span className="form-sec-ico">➕</span><div><div className="form-sec-title">Add New Opportunity</div><div className="form-sec-desc">Will be auto-matched with all user profiles</div></div></div>
+          <div className="form-sec-body">
+            <div className="form-grid">
+              <div className="form-grp"><label className="form-lbl">Title *</label><input className="inp" value={f.title} onChange={e=>sf("title",e.target.value)} placeholder="ML Research Intern"/></div>
+              <div className="form-grp"><label className="form-lbl">Company</label><input className="inp" value={f.company} onChange={e=>sf("company",e.target.value)} placeholder="Google"/></div>
+              <div className="form-grp"><label className="form-lbl">Type</label><select className="inp" value={f.type} onChange={e=>sf("type",e.target.value)}>{TYPES.map(t=><option key={t}>{t}</option>)}</select></div>
+              <div className="form-grp"><label className="form-lbl">Domain</label><select className="inp" value={f.domain} onChange={e=>sf("domain",e.target.value)}>{DOMS.map(d=><option key={d}>{d}</option>)}</select></div>
+              <div className="form-grp form-full"><label className="form-lbl">Description *</label><textarea className="inp" value={f.description} onChange={e=>sf("description",e.target.value)} placeholder="Describe the opportunity in detail…"/></div>
+              <div className="form-grp"><label className="form-lbl">Deadline *</label><input className="inp" type="date" value={f.deadline} onChange={e=>sf("deadline",e.target.value)}/></div>
+              <div className="form-grp"><label className="form-lbl">Location</label><input className="inp" value={f.location} onChange={e=>sf("location",e.target.value)} placeholder="Remote / City"/></div>
+              <div className="form-grp"><label className="form-lbl">Stipend / Prize</label><input className="inp" value={f.stipend} onChange={e=>sf("stipend",e.target.value)} placeholder="$3,000/month"/></div>
+              <div className="form-grp form-full"><label className="form-lbl">Required Skills</label><TagsInput value={f.required_skills} onChange={v=>sf("required_skills",v)} placeholder="Python, React…"/></div>
+              <div className="form-grp"><label className="form-lbl"><input type="checkbox" checked={f.remote} onChange={e=>sf("remote",e.target.checked)} style={{marginRight:6}}/>Remote friendly</label></div>
+            </div>
+            <div style={{display:"flex",justifyContent:"flex-end",marginTop:14}}>
+              <button className="btn btn-primary" onClick={submit}>Add Opportunity →</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab==="opps"&&(
+        <div className="admin-table">
+          <div className="admin-table-row admin-table-hdr">
+            <div style={{width:44,flexShrink:0}}></div>
+            <div style={{flex:1}}>Title & Company</div>
+            <div style={{width:90,flexShrink:0}}>Type</div>
+            <div style={{width:90,flexShrink:0}}>Deadline</div>
+            <div style={{width:70,flexShrink:0}}>Action</div>
+          </div>
+          {opps.map(opp=>(
+            <div key={opp.id} className="admin-table-row">
+              <div style={{...getLogoStyle(opp),width:40,height:40,borderRadius:"var(--r-md)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:800,flexShrink:0}}>{opp.logo||"?"}</div>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{fontWeight:600,fontSize:13.5,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",color:"var(--text0)"}}>{opp.title}</div>
+                <div style={{fontSize:11.5,color:"var(--text3)"}}>{opp.company} · {opp.domain}</div>
+              </div>
+              <div style={{width:90,flexShrink:0}}><span className={`type-pill ${getTypeCls(opp.type)}`}>{opp.type}</span></div>
+              <div style={{width:90,flexShrink:0,fontSize:12,color:"var(--text3)"}}>{opp.deadline}</div>
+              <div style={{width:70,flexShrink:0}}><button className="btn btn-danger btn-xs" onClick={()=>onDelete(opp.id)}>Delete</button></div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab==="users"&&(
+        <div className="admin-table">
+          <div className="admin-table-row admin-table-hdr">
+            <div style={{width:44,flexShrink:0}}></div>
+            <div style={{flex:1}}>Name & Email</div>
+            <div style={{width:80,flexShrink:0}}>Skills</div>
+            <div style={{width:80,flexShrink:0}}>Projects</div>
+            <div style={{width:100,flexShrink:0}}>Role</div>
+          </div>
+          {allUsers.map((u,i)=>(
+            <div key={u.id} className="admin-table-row">
+              <div style={{width:40,height:40,borderRadius:"var(--r-md)",background:`linear-gradient(135deg,${["#6366f1","#06b6d4","#22c55e","#f59e0b"][i%4]},#4f46e5)`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:15,fontWeight:800,color:"white",flexShrink:0}}>{u.name?.[0]?.toUpperCase()||"U"}</div>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{fontWeight:600,fontSize:13.5,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",color:"var(--text0)"}}>{u.name||"(no name)"}</div>
+                <div style={{fontSize:11.5,color:"var(--text3)"}}>{u.email} · {u.college||"No college"}</div>
+              </div>
+              <div style={{width:80,flexShrink:0,fontSize:13,fontWeight:700,color:"var(--accent2)"}}>{(u.skills||[]).length}</div>
+              <div style={{width:80,flexShrink:0,fontSize:13,fontWeight:700,color:"var(--cyan2)"}}>{(u.projects||[]).length}</div>
+              <div style={{width:100,flexShrink:0}}>{u.isAdmin?<span style={{fontSize:11,background:"var(--amber-bg)",color:"var(--amber2)",border:"1px solid rgba(245,158,11,.2)",padding:"2px 8px",borderRadius:99,fontWeight:700}}>Admin</span>:<span style={{fontSize:11,background:"var(--bg2)",color:"var(--text3)",border:"1px solid var(--border)",padding:"2px 8px",borderRadius:99,fontWeight:700}}>User</span>}</div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 15 — DASHBOARD PAGE
+// ════════════════════════════════════════════════════════════
+function DashboardPage({profile, allOpps, matched, hasMatched, loading, onViewOpp, onRunMatch, onBookmark, bookmarks, applications, onStatusChange}){
+  const [filter,setFilter]=useState("All");
+  const [search,setSearch]=useState("");
+  const [sortBy,setSortBy]=useState("match");
+
+  const displayOpps = hasMatched?matched:allOpps.map(o=>({...o,days_until_deadline:daysUntil(o.deadline)}));
+  const TYPES=["All","Internship","Hackathon","Research","Competition","Scholarship","Remote"];
+  const tCounts=useMemo(()=>TYPES.reduce((acc,t)=>({...acc,[t]:t==="All"?displayOpps.length:t==="Remote"?displayOpps.filter(o=>o.remote).length:displayOpps.filter(o=>o.type===t).length}),{}),[displayOpps]);
+
+  const filtered=useMemo(()=>{
+    let list=displayOpps.filter(o=>{
+      const tOk=filter==="All"||(filter==="Remote"?o.remote:o.type===filter);
+      const sOk=!search||(o.title+o.description+o.company+o.domain).toLowerCase().includes(search.toLowerCase());
+      return tOk&&sOk;
+    });
+    if(sortBy==="deadline") list=[...list].sort((a,b)=>(a.days_until_deadline??999)-(b.days_until_deadline??999));
+    else if(sortBy==="company") list=[...list].sort((a,b)=>a.company.localeCompare(b.company));
+    return list;
+  },[displayOpps,filter,search,sortBy]);
+
+  return(
+    <div>
+      <div className="page-hdr">
+        <div>
+          <div className="page-title">Opportunities</div>
+          <div className="page-sub">{hasMatched?`AI-ranked for ${profile?.name||"you"}`:profile?"Ready to match — click Run AI Match":"Add your profile to unlock AI matching"}</div>
+        </div>
+        <div className="page-hdr-actions">
+          {profile&&<button className={`btn btn-primary ${loading?"btn-loading":""}`} onClick={onRunMatch}>{loading?"⏳ Matching…":"✨ Run AI Match"}</button>}
+        </div>
+      </div>
+
+      {hasMatched&&(
+        <div className="ai-banner">
+          <div className="ai-pulse"/>
+          <div className="ai-banner-txt">
+            AI matching complete. <strong>{matched.filter(o=>o.match_score>=.7).length} strong matches</strong> and <strong>{matched.filter(o=>o.match_score>=.5&&o.match_score<.7).length} good matches</strong> found for <strong>{profile?.name||"your profile"}</strong>.
+          </div>
+          <button className="btn btn-ghost btn-sm" onClick={onRunMatch}>Re-match</button>
+        </div>
+      )}
+
+      <div className="stats-grid stagger">
+        <div className="stat-card"><div className="stat-card-glow" style={{background:"var(--accent)"}}/><div className="stat-ico">📋</div><div className="stat-num">{displayOpps.length}</div><div className="stat-lbl">Total Opportunities</div></div>
+        <div className="stat-card"><div className="stat-card-glow" style={{background:"var(--green)"}}/><div className="stat-ico">⭐</div><div className="stat-num" style={{color:"var(--green2)"}}>{matched.filter(o=>o.match_score>=.7).length}</div><div className="stat-lbl">Strong Matches ≥70%</div></div>
+        <div className="stat-card"><div className="stat-card-glow" style={{background:"var(--amber)"}}/><div className="stat-ico">🔔</div><div className="stat-num" style={{color:"var(--amber2)"}}>{displayOpps.filter(o=>{const d=o.days_until_deadline??daysUntil(o.deadline);return d>=0&&d<=21;}).length}</div><div className="stat-lbl">Closing This Month</div></div>
+        <div className="stat-card"><div className="stat-card-glow" style={{background:"var(--cyan)"}}/><div className="stat-ico">🔖</div><div className="stat-num" style={{color:"var(--cyan2)"}}>{bookmarks.length}</div><div className="stat-lbl">Bookmarked</div></div>
+      </div>
+
+      <div className="filter-bar">
+        {TYPES.map(t=>(
+          <button key={t} className={`f-chip ${filter===t?"active":""}`} onClick={()=>setFilter(t)}>
+            {t==="Remote"?"🌐 ":""}{t} <span className="f-n">{tCounts[t]||0}</span>
+          </button>
+        ))}
+        <div className="f-right">
+          <div className="f-search-wrap">
+            <span className="f-search-ico">🔍</span>
+            <input className="f-search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search…"/>
+          </div>
+          <select className="sort-select" value={sortBy} onChange={e=>setSortBy(e.target.value)}>
+            <option value="match">Sort: AI Match</option>
+            <option value="deadline">Sort: Deadline</option>
+            <option value="company">Sort: Company</option>
+          </select>
+        </div>
+      </div>
+
+      {!profile&&(
+        <div className="card card-accent" style={{display:"flex",alignItems:"center",gap:14,marginBottom:14}}>
+          <div style={{fontSize:32}}>🎯</div>
+          <div style={{flex:1}}>
+            <div style={{fontWeight:700,fontSize:15,color:"var(--text0)",marginBottom:3}}>Complete your profile to unlock AI matching</div>
+            <div style={{fontSize:13,color:"var(--text2)"}}>Add skills, projects, and interests to get personalized rankings with full explanations.</div>
+          </div>
+        </div>
+      )}
+
+      {filtered.length===0?
+        <div className="empty"><div className="empty-ico">🔎</div><div className="empty-title">No results</div><p className="empty-desc">Try different filters or search terms.</p></div>:
+        <div className="opp-grid stagger">
+          {filtered.map(opp=>(
+            <OppCard key={opp.id} opp={opp} onClick={onViewOpp}
+              bookmarked={bookmarks.includes(opp.id)}
+              onBookmark={onBookmark}
+              appStatus={applications[opp.id]}/>
+          ))}
+        </div>
+      }
+    </div>
+  );
+}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 16 — WELCOME PAGE
+// ════════════════════════════════════════════════════════════
+function WelcomePage({onGetStarted}){
+  return(
+    <div className="welcome-page">
+      <div className="bg-decoration">
+        <div className="bg-grid"/>
+        <div className="bg-orb" style={{width:600,height:600,background:"radial-gradient(circle,rgba(99,102,241,.12),transparent 60%)",top:"20%",left:"50%",transform:"translateX(-50%)"}}/>
+        <div className="bg-orb" style={{width:300,height:300,background:"radial-gradient(circle,rgba(6,182,212,.08),transparent 60%)",top:"60%",right:"10%"}}/>
+      </div>
+      <nav className="welcome-nav">
+        <div style={{display:"flex",alignItems:"center",gap:9}}>
+          <div className="auth-logo-mark">O</div>
+          <div style={{fontSize:18,fontWeight:800,background:"linear-gradient(135deg,var(--text0),var(--accent2))",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>OpportUnity</div>
+          <span className="sb-logo-badge">v2</span>
+        </div>
+        <div style={{marginLeft:"auto",display:"flex",gap:10}}>
+          <button className="btn btn-ghost btn-sm" onClick={()=>onGetStarted("login")}>Sign In</button>
+          <button className="btn btn-primary btn-sm" onClick={()=>onGetStarted("register")}>Get Started Free →</button>
+        </div>
+      </nav>
+      <div className="welcome-hero">
+        <div className="hero-eyebrow">✦ AI Career Intelligence Platform</div>
+        <h1 className="hero-title">Land your dream <span className="grad">opportunity</span> with AI</h1>
+        <p className="hero-sub">Semantic AI matches your skills and projects to internships, hackathons, research programs, and scholarships — then tells you exactly why and how to improve.</p>
+        <div className="hero-features">
+          {[
+            {ico:"🧠",t:"Semantic Matching",d:"Goes beyond keywords — understands skill clusters and domain relationships"},
+            {ico:"🗺️",t:"Career Roadmaps",d:"Personalized learning paths to your ideal career with skill gap analysis"},
+            {ico:"🤝",t:"Team Finder",d:"Match with complementary teammates for hackathons and group projects"},
+          ].map(({ico,t,d})=>(
+            <div key={t} className="hero-feat"><div className="hero-feat-ico">{ico}</div><div className="hero-feat-title">{t}</div><div className="hero-feat-desc">{d}</div></div>
+          ))}
+        </div>
+        <div className="hero-btns">
+          <button className="btn btn-primary" onClick={()=>onGetStarted("register")} style={{fontSize:15,padding:"11px 28px"}}>Build My Profile →</button>
+          <button className="btn btn-ghost" onClick={()=>onGetStarted("login")} style={{fontSize:15,padding:"11px 28px"}}>Sign In</button>
+        </div>
+        <div className="hero-social-proof">
+          <div className="hero-avatars">
+            {["A","B","C","D"].map(l=><div key={l} className="hero-av">{l}</div>)}
+          </div>
+          Trusted by 200+ students at top universities
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ════════════════════════════════════════════════════════════
+// MODULE 17 — ROOT APP
+// ════════════════════════════════════════════════════════════
+function AppShell(){
+  const {user,loading,logout,updateUser} = useAuth();
+  const [page,setPage]=useState("dashboard");
+  const [opps,setOpps]=useState(()=>lsGet("ou_opps")||OPPS);
+  const [matched,setMatched]=useState([]);
+  const [hasMatched,setHasMatched]=useState(false);
+  const [matchLoading,setMatchLoading]=useState(false);
+  const [selOpp,setSelOpp]=useState(null);
+  const [toast,setToast]=useState(null);
+  const [theme,setTheme]=useState(()=>lsGet("ou_theme")||"dark");
+  const [search,setSearch]=useState("");
+  const [authMode,setAuthMode]=useState("login");
+
+  useEffect(()=>{
+    document.documentElement.setAttribute("data-theme",theme);
+    lsSet("ou_theme",theme);
+  },[theme]);
+
+  const showToast=(msg,type="success")=>{setToast({msg,type});setTimeout(()=>setToast(null),3500);};
+
+  const doMatch=useCallback((freshUser,freshOpps)=>{
+    setMatchLoading(true);
+    setTimeout(()=>{
+      const result=runAIMatch(freshUser||user,freshOpps||opps);
+      setMatched(result);setHasMatched(true);setMatchLoading(false);
+      showToast(`✨ AI matched ${result.length} opportunities!`,"info");
+    },700);
+  },[user,opps]);
+
+  useEffect(()=>{if(user&&user.skills?.length&&!hasMatched)doMatch(user,null);},[user]);
+
+  const saveProfile=f=>{
+    updateUser(f);
+    showToast("Profile saved! Running AI match…","info");
+    doMatch(f,null);setPage("dashboard");
+  };
+  const addOpp=o=>{const u=[...opps,o];setOpps(u);lsSet("ou_opps",u);if(user&&hasMatched)doMatch(user,u);showToast("Opportunity added!");};
+  const delOpp=id=>{const u=opps.filter(o=>o.id!==id);setOpps(u);lsSet("ou_opps",u);if(user&&hasMatched)doMatch(user,u);showToast("Deleted","error");};
+  const toggleBookmark=id=>{
+    const bks=user.bookmarks||[];
+    const n=bks.includes(id)?bks.filter(x=>x!==id):[...bks,id];
+    updateUser({bookmarks:n});
+    showToast(bks.includes(id)?"Removed from saved":"Saved to tracker 🔖");
+  };
+  const setAppStatus=(id,status)=>{
+    const apps={...(user.applications||{})};
+    if(status===null)delete apps[id]; else apps[id]=status;
+    const bks=status&&!(user.bookmarks||[]).includes(id)?[...(user.bookmarks||[]),id]:(user.bookmarks||[]);
+    updateUser({applications:apps,bookmarks:bks});
+    if(status)showToast(`Status updated: ${status}`,"info");
+  };
+
+  if(loading) return <div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100vh",background:"var(--bg0)",color:"var(--text3)",fontSize:14}}>Loading…</div>;
+  if(!user) return(
+    <>
+      {!authMode?<WelcomePage onGetStarted={m=>setAuthMode(m)}/>:<AuthPage mode={authMode} onSwitch={setAuthMode}/>}
+      {!authMode&&null}
+    </>
+  );
+  if(!authMode&&!user) return <WelcomePage onGetStarted={m=>setAuthMode(m)}/>;
+
+  const NAV=[
+    {id:"dashboard",ico:"🏠",lbl:"Opportunities",badge:matched.filter(o=>o.match_score>=.7).length||null},
+    {id:"profile",ico:"👤",lbl:"My Profile"},
+    {id:"analytics",ico:"📊",lbl:"Analytics"},
+    {id:"careers",ico:"🗺️",lbl:"Career Paths"},
+    {id:"team",ico:"🤝",lbl:"Find Teammates"},
+    {id:"tracker",ico:"📋",lbl:"App Tracker",badge:(user.bookmarks||[]).length||null,badgeColor:"green"},
+    {id:"chat",ico:"🤖",lbl:"AI Assistant"},
+    ...(user.isAdmin?[{id:"admin",ico:"⚙️",lbl:"Admin Panel"}]:[]),
+  ];
+
+  return(
+    <>
+      {matchLoading&&<div className="top-loader"/>}
+      <div className="app-shell">
+        {/* SIDEBAR */}
+        <aside className="sidebar">
+          <div className="sidebar-inner">
+            <div className="sb-logo">
+              <div className="sb-logo-mark">O</div>
+              <div><div className="sb-logo-text">OpportUnity<span className="sb-logo-badge">v2</span></div></div>
+            </div>
+            <div className="sb-section">Main</div>
+            {NAV.slice(0,4).map(item=>(
+              <div key={item.id} className={`sb-item ${page===item.id?"active":""}`} onClick={()=>setPage(item.id)}>
+                <span className="sb-item-ico">{item.ico}</span><span>{item.lbl}</span>
+                {item.badge!=null&&item.badge>0&&<span className={`sb-badge ${item.badgeColor||""}`}>{item.badge}</span>}
+              </div>
+            ))}
+            <div className="sb-section">Tools</div>
+            {NAV.slice(4).map(item=>(
+              <div key={item.id} className={`sb-item ${page===item.id?"active":""}`} onClick={()=>setPage(item.id)}>
+                <span className="sb-item-ico">{item.ico}</span><span>{item.lbl}</span>
+                {item.badge!=null&&item.badge>0&&<span className={`sb-badge ${item.badgeColor||""}`}>{item.badge}</span>}
+              </div>
+            ))}
+            <div className="sb-spacer"/>
+            <div className="sb-user">
+              <div className="sb-user-card" onClick={()=>setPage("profile")}>
+                <div className="sb-avatar">{user.name?.[0]?.toUpperCase()||"U"}</div>
+                <div className="sb-user-info">
+                  <div className="sb-user-name">{user.name||"My Profile"}</div>
+                  <div className="sb-user-role">{user.college||user.email}</div>
+                </div>
+                <button className="btn btn-ghost btn-xs" onClick={e=>{e.stopPropagation();logout();}} title="Logout">↩</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        {/* MAIN */}
+        <div className="main-area">
+          <div className="topbar">
+            <div className="tb-search">
+              <span className="tb-search-ico">🔍</span>
+              <input className="tb-search-inp" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search opportunities, skills…"/>
+            </div>
+            <div className="tb-actions">
+              <div className="tb-theme-btn" onClick={()=>setTheme(t=>t==="dark"?"light":"dark")} title="Toggle theme">
+                {theme==="dark"?"☀️":"🌙"}
+              </div>
+              <div className="tb-notif-btn" title="Notifications">
+                🔔
+                {matched.filter(o=>o.days_until_deadline>=0&&o.days_until_deadline<=7).length>0&&<div className="tb-notif-dot"/>}
+              </div>
+              <div className="sb-avatar" style={{width:34,height:34,borderRadius:"var(--r-md)",cursor:"pointer"}} onClick={()=>setPage("profile")} title={user.name}>
+                {user.name?.[0]?.toUpperCase()||"U"}
+              </div>
+            </div>
+          </div>
+
+          <div className="page-body">
+            {page==="dashboard"&&<DashboardPage profile={user} allOpps={opps} matched={matched} hasMatched={hasMatched} loading={matchLoading} onViewOpp={setSelOpp} onRunMatch={()=>doMatch(user,null)} onBookmark={toggleBookmark} bookmarks={user.bookmarks||[]} applications={user.applications||{}} onStatusChange={setAppStatus}/>}
+            {page==="profile"&&<ProfilePage onSave={saveProfile}/>}
+            {page==="analytics"&&<AnalyticsPage profile={user} opportunities={hasMatched?matched:null}/>}
+            {page==="careers"&&<CareerPathPage profile={user}/>}
+            {page==="team"&&<TeammatePage currentUser={user}/>}
+            {page==="tracker"&&<TrackerPage user={user} opps={hasMatched?matched:opps.map(o=>({...o,days_until_deadline:daysUntil(o.deadline)}))} onViewOpp={setSelOpp} onStatusChange={setAppStatus}/>}
+            {page==="chat"&&<ChatbotPage user={user} matched={matched}/>}
+            {page==="admin"&&user.isAdmin&&<AdminPage onAdd={addOpp} onDelete={delOpp} opps={opps}/>}
+          </div>
+        </div>
+      </div>
+
+      {selOpp&&<OppDrawer opp={selOpp} onClose={()=>setSelOpp(null)} bookmarked={(user.bookmarks||[]).includes(selOpp.id)} onBookmark={toggleBookmark} appStatus={(user.applications||{})[selOpp.id]} onStatusChange={setAppStatus}/>}
+      {toast&&<Toast message={toast.msg} type={toast.type} onClose={()=>setToast(null)}/>}
+    </>
+  );
+}
+
+// Show welcome until user is known
+function RootApp(){
+  const {user,loading}=useAuth();
+  const [authMode,setAuthMode]=useState(null); // null=welcome, "login"/"register"=auth form
+
+  if(loading) return <div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100vh",background:"var(--bg0)",color:"var(--text3)"}}>Loading…</div>;
+
+  if(user) return <AppShell/>;
+
+  if(!authMode) return <WelcomePage onGetStarted={m=>setAuthMode(m)}/>;
+
+  return <AuthPage mode={authMode} onSwitch={setAuthMode}/>;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <AuthProvider><RootApp/></AuthProvider>
+);
+</script>
+</body>
+</html>
